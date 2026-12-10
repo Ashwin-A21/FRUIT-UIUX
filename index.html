@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nocturne × Blendy</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:#04070e;overscroll-behavior:none}
+.site{position:fixed;inset:0;overflow:hidden}
+.track{width:100%;height:100%;transition:transform .9s cubic-bezier(.7,0,.2,1)}
+iframe{display:block;width:100%;height:100%;border:0}
+@media (prefers-reduced-motion:reduce){.track{transition:none}}
+</style>
+</head>
+<body>
+<div class="site">
+  <div class="track">
+    <iframe src="nocturne.html" title="Nocturne cold brew" allow="autoplay"></iframe>
+    <iframe src="blendy.html" title="Blendy smoothies" inert></iframe>
+  </div>
+</div>
+<script>
+(() => {
+'use strict';
+const track = document.querySelector('.track');
+const frames = [...document.querySelectorAll('iframe')];
+let cur = 0, lockedUntil = 0;
+
+const tell = i => frames[i].contentWindow.postMessage({ type: 'active', on: i === cur }, '*');
+
+function show(i) {
+  if (i === cur || i < 0 || i >= frames.length) return;
+  cur = i;
+  lockedUntil = performance.now() + 950;
+  track.style.transform = `translateY(${-100 * i}%)`;
+  frames.forEach((f, j) => { f.inert = j !== i; tell(j); });
+  frames[i].contentWindow.focus();
+}
+
+addEventListener('message', e => {
+  const from = frames.findIndex(f => f.contentWindow === e.source);
+  if (from !== cur || !e.data || e.data.type !== 'section') return;
+  if (performance.now() >= lockedUntil) show(cur + Math.sign(e.data.dir));
+});
+
+frames.forEach((f, i) => f.addEventListener('load', () => {
+  tell(i);
+  if (i === cur) f.contentWindow.focus();
+}));
+// in case a frame finished loading before the listeners above were attached
+addEventListener('load', () => frames.forEach((f, i) => tell(i)));
+})();
+</script>
+</body>
+</html>
