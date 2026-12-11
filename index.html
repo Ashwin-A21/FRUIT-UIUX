@@ -3,54 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nocturne × Blendy</title>
+<title>Design Gallery</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{height:100%;overflow:hidden;background:#04070e;overscroll-behavior:none}
-.site{position:fixed;inset:0;overflow:hidden}
-.track{width:100%;height:100%;transition:transform .9s cubic-bezier(.7,0,.2,1)}
-iframe{display:block;width:100%;height:100%;border:0}
-@media (prefers-reduced-motion:reduce){.track{transition:none}}
+body{background:#0d0d0f;color:#f2f2f0;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+main{max-width:1240px;margin:0 auto;padding:clamp(40px,8vw,96px) clamp(18px,4vw,40px) 80px}
+h1{font-size:clamp(40px,7vw,84px);font-weight:800;letter-spacing:-.035em;line-height:1}
+header p{margin-top:14px;color:#a4a4a8;font-size:16px}
+ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:28px;margin-top:clamp(32px,5vw,56px)}
+a{display:block;color:inherit;text-decoration:none;border-radius:16px}
+.shot{aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:var(--c);border:1px solid #ffffff14}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+a:hover img,a:focus-visible img{transform:scale(1.035)}
+a:focus-visible{outline:2px solid #f2f2f0;outline-offset:6px}
+.meta{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 4px 0}
+h2{font-size:18px;font-weight:700}
+.meta span{color:#a4a4a8;font-size:14px;text-align:right}
+@media (prefers-reduced-motion:reduce){.shot img{transition:none}}
 </style>
 </head>
 <body>
-<div class="site">
-  <div class="track">
-    <iframe src="nocturne.html" title="Nocturne cold brew" allow="autoplay"></iframe>
-    <iframe src="blendy.html" title="Blendy smoothies" inert></iframe>
-  </div>
-</div>
-<script>
-(() => {
-'use strict';
-const track = document.querySelector('.track');
-const frames = [...document.querySelectorAll('iframe')];
-let cur = 0, lockedUntil = 0;
-
-const tell = i => frames[i].contentWindow.postMessage({ type: 'active', on: i === cur }, '*');
-
-function show(i) {
-  if (i === cur || i < 0 || i >= frames.length) return;
-  cur = i;
-  lockedUntil = performance.now() + 950;
-  track.style.transform = `translateY(${-100 * i}%)`;
-  frames.forEach((f, j) => { f.inert = j !== i; tell(j); });
-  frames[i].contentWindow.focus();
-}
-
-addEventListener('message', e => {
-  const from = frames.findIndex(f => f.contentWindow === e.source);
-  if (from !== cur || !e.data || e.data.type !== 'section') return;
-  if (performance.now() >= lockedUntil) show(cur + Math.sign(e.data.dir));
-});
-
-frames.forEach((f, i) => f.addEventListener('load', () => {
-  tell(i);
-  if (i === cur) f.contentWindow.focus();
-}));
-// in case a frame finished loading before the listeners above were attached
-addEventListener('load', () => frames.forEach((f, i) => tell(i)));
-})();
-</script>
+<main>
+  <header>
+    <h1>Design Gallery</h1>
+    <p>Five interactive landing page designs. Pick one to open it.</p>
+  </header>
+  <ul>
+    <li><a href="nocturne.html"><div class="shot" style="--c:#04070e"><img src="assets/thumbs/nocturne.jpg" alt="" width="960" height="600"></div><div class="meta"><h2>Nocturne</h2><span>Cold brew can slider</span></div></a></li>
+    <li><a href="blendy.html"><div class="shot" style="--c:#C2B0DC"><img src="assets/thumbs/blendy.jpg" alt="" width="960" height="600"></div><div class="meta"><h2>Blendy</h2><span>Smoothie flavour slider</span></div></a></li>
+    <li><a href="figgo.html"><div class="shot" style="--c:#F03700"><img src="assets/thumbs/figgo.jpg" alt="" width="960" height="600"></div><div class="meta"><h2>FIGGO</h2><span>Vinyl street figures</span></div></a></li>
+    <li><a href="butterly.html"><div class="shot" style="--c:#1F5FE0"><img src="assets/thumbs/butterly.jpg" alt="" width="960" height="600"></div><div class="meta"><h2>Butterly</h2><span>Spinning 3D cookie tin</span></div></a></li>
+    <li><a href="savarra.html"><div class="shot" style="--c:#29190c"><img src="assets/thumbs/savarra.jpg" alt="" width="960" height="600"></div><div class="meta"><h2>Savarra</h2><span>Safari lodge scroll story</span></div></a></li>
+  </ul>
+</main>
 </body>
 </html>

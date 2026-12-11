@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAVARRA — Safari Lodge Investment</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.15/dist/lenis.css">
+<style>
+@font-face{font-family:'Cormorant Garamond';font-weight:600;font-display:swap;src:url(assets/fonts/CormorantGaramond-600.woff2) format('woff2')}
+@font-face{font-family:'Krona One';font-weight:400;font-display:swap;src:url(assets/fonts/KronaOne-400.woff2) format('woff2')}
+@font-face{font-family:'Syncopate';font-weight:700;font-display:swap;src:url(assets/fonts/Syncopate-700.woff2) format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--serif:"Cormorant Garamond",Georgia,serif;--label:"Krona One",Arial,sans-serif;--wide:"Syncopate",Arial,sans-serif;
+  --dark:#120c07;--deep:#29190c;--stage:#edd9cf;--cream:#f0e2d4;--ember:#c9926a;--clay:#6d4638;--ink:#1c120a;--sand:#c09272;
+  --u:min(calc(100vw / 1440),calc(100vh / 900))}
+body{background:var(--dark);color:var(--cream);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+canvas{display:block}
+.lbl{font-family:var(--label);font-weight:400;text-transform:uppercase;letter-spacing:.06em}
+.slat{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+.hero-scroll-area{position:relative;height:400vh;background:var(--sand)}
+.hero-w{position:sticky;top:0;height:100vh;overflow:hidden;z-index:1;background:var(--dark)}
+.hero-video,.hero-plate{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-plate{display:none}
+.hero-s{position:absolute;inset:0}
+.hero-s::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(18,12,7,.62) 0%,rgba(18,12,7,.38) 26%,transparent 52%)}
+.nav{position:absolute;left:0;right:0;top:calc(30*var(--u));height:calc(40*var(--u));padding:0 calc(36*var(--u)) 0 calc(28*var(--u));display:flex;align-items:center;justify-content:space-between;font-size:max(11px,calc(13*var(--u)))}
+.nav .side{display:flex;align-items:center;gap:calc(42*var(--u))}
+.nav .side.r{gap:calc(26*var(--u))}
+.menu{display:flex;align-items:center;gap:calc(14*var(--u));min-height:24px}
+.menu i{width:calc(30*var(--u));height:calc(13*var(--u));border-top:max(1px,calc(2*var(--u))) solid;border-bottom:max(1px,calc(2*var(--u))) solid}
+.brand{position:absolute;left:50%;top:50%;translate:-50% -50%;font-family:var(--wide);font-weight:700;font-size:calc(30*var(--u));letter-spacing:.01em}
+.consult{display:flex;align-items:center;height:max(26px,calc(35*var(--u)));padding:0 calc(22*var(--u));border-radius:999px;background:var(--ember);font-size:max(11px,calc(12.5*var(--u)))}
+.project{position:absolute;left:calc(52*var(--u));top:calc(132*var(--u));font-size:max(11px,calc(22*var(--u)));letter-spacing:.09em}
+.wordmark-w{position:absolute;left:50%;translate:-50% 0;bottom:max(calc(176*var(--u)),8px);width:calc(980*var(--u));height:calc(182*var(--u));filter:drop-shadow(0 calc(3*var(--u)) calc(14*var(--u)) rgba(10,6,3,.55))}
+.badge{position:absolute;left:calc(50% - 58*var(--u));bottom:max(calc(372*var(--u)),calc(18px + 182*var(--u)));width:calc(146*var(--u));height:calc(146*var(--u));border-radius:50%;border:max(1px,calc(1.5*var(--u))) solid rgba(240,226,212,.9);display:flex;align-items:center;justify-content:center;text-align:center;font-size:max(11px,calc(12*var(--u)));line-height:1.35}
+.info{position:absolute;left:calc(425*var(--u));right:calc(10*var(--u));bottom:calc(52*var(--u));display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.info div{position:relative;padding:0 4px}
+.info div+div::before{content:"";position:absolute;left:0;top:calc(-6*var(--u));bottom:calc(-6*var(--u));width:max(1px,calc(1.5*var(--u)));background:var(--cream)}
+.info b{display:block;font-weight:400;font-size:max(11px,calc(13.5*var(--u)));margin-bottom:calc(6*var(--u))}
+.info span{display:block;font-size:max(11px,calc(9.5*var(--u)));letter-spacing:.08em;opacity:.9}
+.intro{position:absolute;left:0;top:200vh;width:100%;height:200vh;pointer-events:none;overflow:hidden}
+.intro-bg{z-index:0}
+.intro-over{z-index:2}
+
+#prologue{position:relative;height:118vh;background:var(--dark);z-index:3;overflow:hidden}
+.quote{position:absolute;right:calc(52*var(--u));top:calc(110*var(--u));width:calc(600*var(--u));font-family:var(--serif);font-weight:600;text-transform:uppercase;font-size:calc(47*var(--u));line-height:1.03;letter-spacing:-.005em;text-align:right;color:var(--cream)}
+.dots{display:flex;align-items:center;justify-content:center;gap:calc(14*var(--u));font-size:max(11px,calc(11.5*var(--u)));white-space:nowrap}
+.dots::before,.dots::after{content:"• • •";font-size:.75em}
+#prologue .dots{position:absolute;left:0;right:0;bottom:calc(30*var(--u))}
+.band-strip{position:relative;height:26vh;background:var(--dark);z-index:3}
+
+#why{position:relative;height:300vh;background:var(--stage);color:var(--ink);z-index:3}
+.why-sticky{position:sticky;top:0;height:100vh;overflow:hidden}
+.why-frame{position:absolute;left:50%;top:50%;width:calc(1440*var(--u));height:calc(790*var(--u));transform:translate(-50%,-50%)}
+.title{position:absolute;left:calc(215*var(--u));top:calc(400*var(--u));transform-origin:40% 60%}
+.title .dots{position:absolute;left:calc(172*var(--u));top:0;color:#3a2618}
+.title h2{padding-top:calc(42*var(--u));font-family:var(--serif);font-weight:600;font-size:calc(90*var(--u));text-transform:uppercase;line-height:.74;letter-spacing:-.012em;white-space:nowrap}
+.title h2 span{display:block}
+.title h2 span+span{padding-left:calc(107*var(--u))}
+.card{position:absolute;display:block;background-size:204% 204%;background-repeat:no-repeat;box-shadow:0 calc(10*var(--u)) calc(30*var(--u)) rgba(60,35,15,.22)}
+.card i{position:absolute;right:calc(14*var(--u));bottom:calc(14*var(--u));width:max(24px,calc(36*var(--u)));height:max(24px,calc(36*var(--u)));border-radius:50%;border:max(1px,calc(1.5*var(--u))) solid #fff}
+.card i::after{content:"";position:absolute;left:34%;top:35%;width:26%;height:26%;border-top:1.5px solid #fff;border-right:1.5px solid #fff;transform:rotate(45deg)}
+.c1{left:calc(628*var(--u));top:calc(93*var(--u));width:calc(408*var(--u));height:calc(275*var(--u));background-position:1% 1%;z-index:3}
+.c2{left:calc(1050*var(--u));top:calc(143*var(--u));width:calc(275*var(--u));height:calc(182*var(--u));background-position:99% 1%;z-index:2}
+.c3{left:calc(964*var(--u));top:calc(340*var(--u));width:calc(409*var(--u));height:calc(203*var(--u));background-position:1% 99%;z-index:2}
+
+.sound{position:fixed;z-index:20;left:calc(18*var(--u));bottom:calc(22*var(--u));width:max(26px,calc(26*var(--u)));height:24px;display:flex;align-items:flex-end;justify-content:center;gap:3px;background:none;border:0;cursor:pointer;color:var(--cream)}
+.sound i{width:max(2px,calc(2*var(--u)));height:25%;background:currentColor;animation:eq 1s ease-in-out infinite alternate}
+.sound i:nth-child(2){animation-delay:-.3s}
+.sound i:nth-child(3){animation-delay:-.6s}
+.sound i:nth-child(4){animation-delay:-.15s}
+.sound i:nth-child(5){animation-delay:-.45s}
+.sound.off i{animation-play-state:paused}
+.sound.ink{color:var(--ink)}
+@keyframes eq{from{height:25%}to{height:100%}}
+#vids{position:fixed;left:0;top:0;width:2px;height:2px;overflow:hidden;opacity:0;pointer-events:none}
+
+@media (max-width:991.98px){
+  :root{--u:calc(100vw / 390)}
+  .hero-scroll-area{height:200vh}
+  .hero-video{display:none}
+  .hero-plate{display:block}
+  .nav{top:calc(16*var(--u));padding:0 calc(14*var(--u))}
+  .nav .about,.nav .lang,.menu span{display:none}
+  .brand{position:static;translate:none;font-size:calc(17*var(--u))}
+  .consult{padding:0 8px;font-size:11px;letter-spacing:0}
+  .menu i{width:24px;height:12px}
+  .project{left:0;right:0;text-align:center;top:calc(78*var(--u));font-size:calc(13*var(--u))}
+  .wordmark-w{width:calc(358*var(--u));height:calc(70*var(--u));bottom:calc(34px + 92*var(--u))}
+  .badge{width:calc(100*var(--u));height:calc(100*var(--u));left:calc(50% - 50*var(--u));top:calc(128*var(--u));bottom:auto;font-size:11px}
+  .info{left:6px;right:6px;bottom:34px}
+  .info b{font-size:max(11px,calc(9*var(--u)))}
+  .info span{font-size:max(11px,calc(7.5*var(--u)));letter-spacing:.02em}
+  .intro-bg{display:none}
+  .intro-over{top:100vh;height:100vh}
+  #prologue{height:auto;padding:calc(70*var(--u)) 0 calc(330*var(--u))}
+  .quote{position:relative;right:auto;top:auto;width:auto;margin:0 calc(22*var(--u));font-size:calc(25*var(--u))}
+  .band-strip{height:16vh}
+  #why{height:auto;color:var(--ink)}
+  .why-sticky{position:relative;height:auto}
+  .why-frame{position:relative;left:0;top:0;width:auto;height:auto;transform:none;padding:calc(90*var(--u)) calc(20*var(--u)) calc(130*var(--u))}
+  .title{position:relative;left:0;top:0;margin-bottom:calc(34*var(--u))}
+  .title .dots{position:static;justify-content:flex-start}
+  .title h2{padding-top:calc(22*var(--u));font-size:calc(46*var(--u));line-height:.82}
+  .title h2 span+span{padding-left:calc(40*var(--u))}
+  .card{position:relative;left:0;top:0;width:100%;height:auto;aspect-ratio:3/2;margin-bottom:calc(20*var(--u))}
+  .c2{width:78%;margin-left:22%}
+  .sound{left:auto;right:12px;bottom:6px}
+}
+@media (max-width:991.98px) and (orientation:landscape){
+  :root{--u:calc(100vh / 390)}
+  .wordmark-w{left:calc(14*var(--u));translate:none;width:calc(330*var(--u));height:calc(46*var(--u))}
+  .badge{width:calc(80*var(--u));height:calc(80*var(--u));left:auto;right:calc(18*var(--u));top:calc(64*var(--u))}
+  .project{top:calc(62*var(--u));text-align:left;left:calc(14*var(--u))}
+}
+@media (prefers-reduced-motion:reduce){
+  .sound i{animation:none;height:60%}
+  .sound i:nth-child(even){height:100%}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="hero-scroll-area" id="top">
+    <div class="hero-w">
+      <canvas class="hero-video"></canvas>
+      <img class="hero-plate" alt="Safari lodge courtyard">
+      <div class="hero-s">
+        <header class="nav lbl">
+          <div class="side"><a class="menu mag" href="#prologue"><i></i><span>Menu</span></a><a class="about" href="#prologue">About</a></div>
+          <a class="brand" href="#top">SAVARRA</a>
+          <div class="side r"><span class="lang">EN</span><a class="consult mag" href="#prologue">Consultation</a></div>
+        </header>
+        <p class="project lbl">Investment project</p>
+        <div class="wordmark-w" role="img" aria-label="SAVARRA"><canvas class="slat" id="wordmark"></canvas></div>
+        <a class="badge lbl mag" href="#prologue">Invest in<br>Savarra</a>
+        <div class="info lbl">
+          <div><b>Private lodge</b><span>Southern plains</span></div>
+          <div><b>Long-term value</b><span>Sustainable stays</span></div>
+          <div><b>Exclusive access</b><span>Limited ownership</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="intro intro-bg"><canvas class="slat" id="introBg"></canvas></div>
+    <div class="intro intro-over"><canvas class="slat" id="introOver"></canvas></div>
+  </div>
+
+  <section id="prologue">
+    <canvas class="slat" id="proScene"></canvas>
+    <p class="quote">Where the plains stretch gold to the edge of the sky and the night fire gathers old stories, Savarra opens a door to the wild that never closes</p>
+    <p class="dots lbl">Prologue</p>
+  </section>
+  <div class="band-strip"><canvas class="slat" id="band"></canvas></div>
+
+  <section id="why">
+    <div class="why-sticky">
+      <canvas class="slat" id="whyScene"></canvas>
+      <div class="why-frame">
+        <div class="title"><p class="dots lbl">Uniqueness</p><h2><span>Why Savarra</span><span>captivates</span></h2></div>
+        <a class="card c1" href="#why" aria-label="Canvas suite"><i></i></a>
+        <a class="card c2" href="#why" aria-label="Open-air bath"><i></i></a>
+        <a class="card c3" href="#why" aria-label="Fire lounge"><i></i></a>
+      </div>
+    </div>
+  </section>
+</main>
+<button class="sound" aria-label="Toggle sound bars" aria-pressed="true"><i></i><i></i><i></i><i></i><i></i></button>
+<div id="vids" aria-hidden="true"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.15/dist/lenis.min.js"></script>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+gsap.registerPlugin(ScrollTrigger, CustomEase, SplitText);
+gsap.config({ nullTargetWarn: false });
+CustomEase.create('InOut', '0.76,0,0.24,1');
+CustomEase.create('Out', '0.25,1,0.5,1');
+CustomEase.create('In', '0.5,0,0.75,0');
+const durL = 1.2, stagger = .1, delayReveal = .2;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const BP = 992, desktop = innerWidth >= BP;
+addEventListener('resize', () => { if ((innerWidth >= BP) !== desktop) location.reload(); });
+
+let lenis = null;
+if (!reduced) {
+  lenis = new Lenis({ duration: 1.2, smoothWheel: true, touchMultiplier: 2, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), infinite: false, autoRaf: false });
+  gsap.ticker.add(t => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+  lenis.on('scroll', ScrollTrigger.update);
+}
+$$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  const target = $(a.getAttribute('href'));
+  if (!target) return;
+  if (lenis) lenis.scrollTo(target, { duration: 1.6 });
+  else target.scrollIntoView();
+}));
+
+/* ---------- assets ---------- */
+const CF = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/';
+const img = (f, w = 2048) => `https://images.higgs.ai/?default=1&output=webp&url=${encodeURIComponent(CF + f)}&w=${w}&q=90`;
+const DOLLY = CF + 'hf_20261127_075326_45e42d39-00f4-4c74-9c90-5ba233fb43f4.mp4';
+const HERD = CF + 'hf_20261127_075332_3402758d-81b7-4c2f-a15e-4af2c1d39f3b.mp4';
+const GROW = CF + 'hf_20261127_075342_e4d5673d-dce5-4f3a-bbf6-b954479997e2.mp4';
+const EGRETS = CF + 'hf_20261127_075346_035c9c3b-fa18-4c20-8e09-5b3ab8ae5c0b.mp4';
+const PLATE = img('hf_20261127_075131_03af1295-d235-4be2-98ac-3762e8b10de0.png', desktop ? 2048 : 1400);
+const ACACIA = img('hf_20261127_075134_28bc20a4-7a98-45c6-8c50-9ab46dfa7187.png');
+const HILLS = img('hf_20261127_090756_1f4f07e2-2ea7-49d7-b623-a0587dd288f5.png');
+const RIDGE = img('hf_20261127_090759_edf571ce-eb55-4986-96dd-4ece3a90470a.png');
+const HUTS = img('hf_20261127_090801_6b5e67c6-077f-4ba6-9179-86abaebda375.png');
+const CLOUD = img('hf_20261127_090805_2a28cc34-c9b1-448e-aba8-6abc89cc2de6.png');
+const CARDS = img('hf_20261127_075144_175f1302-11c1-4f72-b7ef-35320b7d50e1.png');
+$$('.card').forEach(c => { c.style.backgroundImage = `url("${CARDS}")`; });
+
+const seeded = seed => () => (seed = seed * 16807 % 2147483647) / 2147483647;
+
+/* ---------- shared clips ---------- */
+const clips = new Map(), images = new Map();
+function clip(src, loop) {
+  let c = clips.get(src);
+  if (c) return c;
+  const v = document.createElement('video');
+  v.crossOrigin = 'anonymous';
+  v.muted = v.playsInline = true;
+  v.loop = loop;
+  v.preload = 'auto';
+  v.src = src;
+  $('#vids').appendChild(v);
+  if (reduced && !loop) v.addEventListener('loadedmetadata', () => { v.currentTime = v.duration - .05; });
+  c = { v, users: 0 };
+  clips.set(src, c);
+  return c;
+}
+function useClip(c, on) {
+  c.users = Math.max(0, c.users + (on ? 1 : -1));
+  if (reduced) return;
+  if (c.users && !c.v.ended) c.v.play().catch(() => {});
+  else if (!c.users) c.v.pause();
+}
+function picture(src) {
+  let p = images.get(src);
+  if (p) return p;
+  const im = new Image();
+  im.crossOrigin = 'anonymous';
+  im.src = src;
+  p = { im, ready: im.decode().then(() => true, () => false) };
+  images.set(src, p);
+  return p;
+}
+
+/* ---------- slat renderer ---------- */
+const VERT = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+const FRAG = `precision highp float;
+uniform vec4 rect;uniform vec2 grid,texel;uniform sampler2D tex;uniform vec3 bg,fill;
+uniform float bp,wp,gamma,threshold,minW,maxW,bgA,fillA,cut,fade,flipX,flipY,erode;
+bool dead(vec4 t){return t.a<.01||max(t.r,max(t.g,t.b))<cut;}
+void main(){
+  vec2 lc=(gl_FragCoord.xy-rect.xy)/rect.zw;
+  if(lc.x<0.||lc.x>=1.||lc.y<0.||lc.y>=1.)discard;
+  vec2 cc=(floor(lc*grid)+.5)/grid;
+  if(flipX>.5)cc.x=1.-cc.x;
+  vec2 s=vec2(cc.x,1.-cc.y);
+  if(flipY>.5)s.y=1.-s.y;
+  vec4 t=texture2D(tex,s);
+  if(dead(t))discard;
+  if(erode>.5){for(int i=-1;i<=1;i++){for(int j=-1;j<=1;j++){if(dead(texture2D(tex,s+texel*vec2(float(i),float(j)))))discard;}}}
+  vec3 c=t.rgb;
+  if(gamma!=1.)c=pow(c,vec3(gamma));
+  float den=wp-bp;
+  if(abs(den)<.001)den=.001;
+  c=clamp((c*255.-bp)/den,0.,1.);
+  float br=(c.r+c.g+c.b)/3.*t.a;
+  if(fade>0.)br=mix(br,1.,1.-smoothstep(0.,fade,lc.y));
+  if(br>threshold/255.){gl_FragColor=vec4(bg,bgA);return;}
+  float lw=(1.-br)*(maxW-minW)+minW;
+  gl_FragColor=abs(fract(lc.x*grid.x)-.5)<lw*.5?vec4(fill,fillA):vec4(bg,bgA);
+}`;
+const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
+const DEFAULTS = { gamma: 1, blackPoint: 0, whitePoint: 255, threshold: 255, xSquares: 100, ySquares: 100, minW: -.02, maxW: 1.02, x: 0, y: 0, width: 100, height: 100, hUnit: '%', bgOpacity: 1, fillOpacity: 1 };
+const scenes = [];
+
+function slatCanvas(canvas, layers, { bg, fill }) {
+  const gl = canvas.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: false });
+  if (!gl) return null;
+  const compile = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+  const prog = gl.createProgram();
+  gl.attachShader(prog, compile(gl.VERTEX_SHADER, VERT));
+  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FRAG));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, 'p');
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  gl.enable(gl.BLEND);
+  gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  const U = {};
+  for (const n of ['rect','grid','texel','bg','fill','bp','wp','gamma','threshold','minW','maxW','bgA','fillA','cut','fade','flipX','flipY','erode']) U[n] = gl.getUniformLocation(prog, n);
+  gl.uniform3fv(U.bg, rgb(bg));
+  gl.uniform3fv(U.fill, rgb(fill));
+
+  const scene = { canvas, visible: false, layers };
+  for (const layer of layers) {
+    layer.config = Object.assign({}, DEFAULTS, layer.config);
+    const c = layer.config;
+    const small = document.createElement('canvas');
+    small.width = c.xSquares * 3;
+    small.height = c.ySquares * 3;
+    const tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    const chain = [];
+    layer.ready = false;
+    layer.time = -1;
+    layer.tex = tex;
+    layer.upload = (source, w, h) => {
+      // repeated halving so every cell reads one averaged tone
+      let cur = source, cw = w, ch = h, i = 0;
+      const draw = (target, tw, th) => {
+        const g = target.getContext('2d');
+        g.imageSmoothingQuality = 'high';
+        g.fillStyle = '#000';
+        g.fillRect(0, 0, tw, th);
+        g.drawImage(cur, 0, 0, cw, ch, 0, 0, tw, th);
+      };
+      while (cw / 2 > small.width && ch / 2 > small.height) {
+        const half = chain[i] || (chain[i] = document.createElement('canvas'));
+        const tw = Math.round(cw / 2), th = Math.round(ch / 2);
+        if (half.width !== tw || half.height !== th) { half.width = tw; half.height = th; }
+        draw(half, tw, th);
+        cur = half; cw = tw; ch = th; i++;
+      }
+      draw(small, small.width, small.height);
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, small);
+      layer.ready = true;
+    };
+    if (layer.type === 'video') {
+      layer.clip = clip(layer.src, layer.loop !== false);
+    } else if (layer.type === 'canvas') {
+      layer.upload(layer.el, layer.el.width, layer.el.height);
+    } else {
+      const p = picture(layer.src);
+      p.ready.then(ok => { if (ok) layer.upload(p.im, p.im.naturalWidth, p.im.naturalHeight); });
+    }
+    layer.cut = layer.cut !== undefined ? layer.cut : layer.type === 'video' ? .01 : layer.type === 'canvas' ? .003 : .035;
+  }
+
+  scene.render = () => {
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    const W = canvas.width, H = canvas.height;
+    for (const layer of layers) {
+      if (layer.clip) {
+        const v = layer.clip.v;
+        if (v.readyState >= 2 && !v.seeking && v.currentTime !== layer.time) {
+          layer.time = v.currentTime;
+          layer.upload(v, v.videoWidth, v.videoHeight);
+        }
+      }
+      if (!layer.ready) continue;
+      const c = layer.config;
+      const x = c.x / 100 * W, y = c.y / 100 * H, w = c.width / 100 * W;
+      const h = c.height / 100 * (c.hUnit === 'vw' ? W : H);
+      if (x > W || x + w < 0) continue;
+      gl.bindTexture(gl.TEXTURE_2D, layer.tex);
+      gl.uniform4f(U.rect, x, H - y - h, w, h);
+      gl.uniform2f(U.grid, c.xSquares, c.ySquares);
+      gl.uniform2f(U.texel, 1 / (c.xSquares * 3), 1 / (c.ySquares * 3));
+      gl.uniform1f(U.bp, c.blackPoint); gl.uniform1f(U.wp, c.whitePoint);
+      gl.uniform1f(U.gamma, c.gamma); gl.uniform1f(U.threshold, c.threshold);
+      gl.uniform1f(U.minW, c.minW); gl.uniform1f(U.maxW, c.maxW);
+      gl.uniform1f(U.bgA, c.bgOpacity); gl.uniform1f(U.fillA, c.fillOpacity);
+      gl.uniform1f(U.cut, layer.cut); gl.uniform1f(U.fade, layer.fade || 0);
+      gl.uniform1f(U.flipX, layer.flipX ? 1 : 0); gl.uniform1f(U.flipY, layer.flipY ? 1 : 0);
+      gl.uniform1f(U.erode, layer.type === 'canvas' ? 0 : 1);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+  };
+
+  new ResizeObserver(() => {
+    const dpr = Math.min(devicePixelRatio || 1, 1.5);
+    canvas.width = Math.max(1, Math.round(canvas.clientWidth * dpr));
+    canvas.height = Math.max(1, Math.round(canvas.clientHeight * dpr));
+    scene.render();
+  }).observe(canvas);
+  new IntersectionObserver(([en]) => {
+    if (en.isIntersecting === scene.visible) return;
+    scene.visible = en.isIntersecting;
+    layers.forEach(l => { if (l.clip) useClip(l.clip, scene.visible); });
+  }, { rootMargin: '20% 0px 20% 0px' }).observe(canvas);
+  scenes.push(scene);
+  return scene;
+}
+let lastRender = 0;
+gsap.ticker.add(() => {
+  const now = performance.now();
+  if (now - lastRender < 15) return;
+  lastRender = now;
+  scenes.forEach(s => { if (s.visible) s.render(); });
+});
+
+const L = (type, src, config, extra) => Object.assign({ type, config }, type === 'canvas' ? { el: src } : { src }, extra);
+// run a looping flight only while its trigger is on screen
+function whileVisible(tween, el) {
+  tween.pause();
+  new IntersectionObserver(([en]) => { if (en.isIntersecting) tween.play(); else tween.pause(); }).observe(el);
+}
+
+/* ---------- hero camera move ---------- */
+function initScrollVideo() {
+  const plate = $('.hero-plate');
+  plate.src = PLATE;
+  if (!desktop) return;
+  const canvas = $('.hero-video'), ctx = canvas.getContext('2d');
+  const frames = new Array(120);
+  let source = null, wanted = 0, painted = -1, request = 0;
+  const cover = (src, sx, sy, sw, sh) => {
+    const W = canvas.width, H = canvas.height, k = Math.max(W / sw, H / sh);
+    ctx.drawImage(src, sx, sy, sw, sh, (W - sw * k) / 2, (H - sh * k) / 2, sw * k, sh * k);
+  };
+  const poster = new Image();
+  const paintPoster = () => { const w = poster.naturalWidth; cover(poster, 0, w * 40 / 2048, w, w * 1152 / 2048); };
+  const repaint = () => {
+    if (source) cover(source, 0, 0, source.width, source.height);
+    else if (poster.complete && poster.naturalWidth) paintPoster();
+  };
+  const paint = () => {
+    let best = -1;
+    for (let d = 0; d < 120 && best < 0; d++) {
+      if (frames[wanted - d]) best = wanted - d;
+      else if (frames[wanted + d]) best = wanted + d;
+    }
+    if (best < 0 || best === painted) return;
+    painted = best;
+    const id = ++request;
+    createImageBitmap(frames[best]).then(bmp => {
+      if (id !== request) return bmp.close();
+      if (source && source.close) source.close();
+      source = bmp;
+      repaint();
+    });
+  };
+  const resize = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = Math.round(canvas.clientWidth * dpr);
+    canvas.height = Math.round(canvas.clientHeight * dpr);
+    repaint();
+  };
+  poster.onload = repaint;
+  poster.src = PLATE;
+  resize();
+  addEventListener('resize', resize);
+  if (reduced) return;
+
+  const v = document.createElement('video');
+  v.crossOrigin = 'anonymous';
+  v.muted = v.playsInline = true;
+  v.preload = 'auto';
+  v.src = DOLLY;
+  $('#vids').appendChild(v);
+  const grab = document.createElement('canvas'), g = grab.getContext('2d');
+  const onFrame = (now, meta) => {
+    const i = Math.min(119, Math.round(meta.mediaTime * 24));
+    grab.width = v.videoWidth; grab.height = v.videoHeight;
+    g.drawImage(v, 0, 0);
+    grab.toBlob(b => { frames[i] = b; if (Math.abs(i - wanted) < 2 && wanted > 0) paint(); }, 'image/jpeg', .9);
+    if (!v.ended) v.requestVideoFrameCallback(onFrame);
+  };
+  if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(onFrame);
+  v.play().catch(() => {});
+
+  const state = { f: 0 };
+  gsap.to(state, {
+    f: 119, snap: 'f', ease: 'none',
+    onUpdate: () => { wanted = Math.round(state.f); paint(); },
+    scrollTrigger: { trigger: '.hero-scroll-area', start: 'top top', end: '75% bottom', scrub: .25 }
+  });
+}
+
+/* ---------- wordmark + hero motion ---------- */
+function wordmarkTexture(cols) {
+  const c = document.createElement('canvas');
+  c.width = 2400; c.height = 440;
+  const g = c.getContext('2d', { willReadFrequently: true });
+  g.fillStyle = '#000';
+  g.fillRect(0, 0, 2400, 440);
+  g.fillStyle = '#fff';
+  g.font = '700 300px Syncopate';
+  const sx = 2400 * .98 / g.measureText('SAVARRA').width;
+  g.save();
+  g.translate(2400 * .01, 352);
+  g.scale(sx, 1.08);
+  g.fillText('SAVARRA', 0, 0);
+  g.restore();
+  const rand = seeded(7), data = g.getImageData(0, 0, 2400, 440), p = data.data, cw = 2400 / cols, drips = [];
+  for (let col = 0; col < cols; col++) {
+    const x0 = Math.round(col * cw), x1 = Math.round((col + 1) * cw), shade = .7 + rand() * .2;
+    let top = -1, bottom = -1;
+    for (let y = 0; y < 440; y++) for (let x = x0; x < x1; x++) {
+      const i = (y * 2400 + x) * 4;
+      if (p[i] > 127) { if (top < 0) top = y; bottom = y; }
+      p[i] = p[i + 1] = p[i + 2] = p[i] * shade;
+    }
+    const up = rand() * rand() * 60, down = rand() * rand() * 90;
+    if (top >= 0) drips.push([x0 + cw * .33, top, bottom, up, down, Math.round(255 * shade)]);
+  }
+  g.putImageData(data, 0, 0);
+  for (const [x, top, bottom, up, down, v] of drips) {
+    g.fillStyle = `rgb(${v},${v},${v})`;
+    g.fillRect(x, top - up, cw * .34, up);
+    g.fillRect(x, bottom, cw * .34, down);
+  }
+  return c;
+}
+function initHeroMotion() {
+  const cols = desktop ? 240 : 150;
+  const mark = L('canvas', wordmarkTexture(cols), { xSquares: cols, ySquares: 60, blackPoint: 255, whitePoint: reduced ? 0 : 254.5, bgOpacity: 0 });
+  slatCanvas($('#wordmark'), [mark], { bg: '#120c07', fill: '#f0e2d4' });
+  if (reduced) return;
+  gsap.to(mark.config, { whitePoint: 0, duration: 1.6, delay: .35, ease: 'Out' });
+
+  const label = new SplitText('.project', { type: 'words' });
+  gsap.from(label.words, { scale: 0, opacity: 0, yPercent: gsap.utils.wrap([-150, 75, -75, 150]), duration: durL, delay: .25, stagger: { each: .025, from: 'random' }, ease: 'Out' });
+  gsap.from(['.nav', '.info'], { yPercent: 60, opacity: 0, duration: durL, delay: .3, stagger, ease: 'Out' });
+  gsap.from('.badge', { scale: 0, rotation: -25, opacity: 0, duration: durL, delay: .5, ease: 'Out' });
+
+  gsap.to(['.project', '.wordmark-w'], {
+    yPercent: desktop ? -100 : -60, scale: desktop ? .5 : 1, opacity: 0, ease: 'none',
+    scrollTrigger: { trigger: '.hero-scroll-area', start: 'top top', end: '50% bottom', scrub: .25 }
+  });
+  gsap.timeline({ scrollTrigger: { trigger: '.hero-scroll-area', start: desktop ? '70% bottom' : '50% bottom', end: 'bottom bottom', scrub: 1 } })
+    .to('.hero-w', { scale: desktop ? .3 : .55, duration: 1, ease: 'Out' }, 0)
+    .to('.hero-s', { opacity: desktop ? 0 : 1, duration: 1 / 3, ease: 'none' }, 0);
+}
+
+/* ---------- scroll scenes ---------- */
+function egretFlight(layer, from, to, duration, repeatDelay, el, delay = 0) {
+  if (reduced) { layer.config.x = desktop ? 12 : 8; return; }
+  whileVisible(gsap.fromTo(layer.config, { x: from }, { x: to, duration, ease: 'none', delay, repeat: -1, repeatDelay }), el);
+}
+function initScenes() {
+  const sand = { bg: '#c09272', fill: '#120c07' };
+
+  const hills = L('image', HILLS, { x: 0, y: 40, width: 100, height: 60, blackPoint: 25, whitePoint: 200 }, { cut: .003 });
+  const huts = L('image', HUTS, { x: 56, y: 66, width: 14, height: 12, blackPoint: 25, whitePoint: 200 });
+  const herd = L('video', HERD, { x: 0, y: 72, width: 72, height: 32, blackPoint: 15, whitePoint: 255, xSquares: 200, ySquares: 150 });
+  const eg = L('video', EGRETS, { x: -33.33, y: 30, width: desktop ? 33.33 : 66.66, height: desktop ? 33.33 : 66.66, hUnit: 'vw', blackPoint: 255, whitePoint: 0 });
+  const over = [hills, huts];
+  let cloud = null;
+  if (desktop) {
+    over.push(L('image', ACACIA, { x: 70, y: 42, width: 43.5, height: 52, blackPoint: 55, whitePoint: 175, xSquares: 150, ySquares: 100 }));
+    cloud = L('image', CLOUD, { x: 5, y: 25, width: 65, height: 45, hUnit: 'vw', gamma: .55, blackPoint: 25, whitePoint: 255 });
+  }
+  over.push(herd);
+  if (cloud) over.push(cloud);
+  over.push(eg);
+  slatCanvas($('#introOver'), over, sand);
+  egretFlight(eg, -33.33, 100, 5, 5, $('.intro-over'), 5);
+  if (!reduced) {
+    const st = { trigger: '.intro-over', start: '50% bottom', end: 'bottom top', scrub: true };
+    gsap.to(hills.config, { blackPoint: 45, whitePoint: 175, ease: 'none', scrollTrigger: st });
+    gsap.to(huts.config, { blackPoint: 75, whitePoint: 150, ease: 'none', scrollTrigger: Object.assign({}, st) });
+    if (cloud) gsap.to(cloud.config, { x: -30, ease: 'none', scrollTrigger: { trigger: '.intro-over', start: 'top bottom', end: 'bottom 50%', scrub: true } });
+  }
+
+  if (desktop) {
+    const ridge = L('image', RIDGE, { x: 0, y: 45, width: 100, height: 60, blackPoint: 0, whitePoint: 255 });
+    const cloud2 = L('image', CLOUD, { x: 30, y: 0, width: 65, height: 45, hUnit: 'vw', gamma: .55 }, { flipX: true });
+    const eg2 = L('video', EGRETS, { x: -33.33, y: 0, width: 33.33, height: 33.33, hUnit: 'vw', blackPoint: 255, whitePoint: 0 });
+    slatCanvas($('#introBg'), [ridge, cloud2, eg2], sand);
+    egretFlight(eg2, -33.33, 100, 5, 5, $('.intro-bg'), 5);
+    if (!reduced) gsap.to(cloud2.config, { x: 60, ease: 'none', scrollTrigger: { trigger: '.intro-bg', start: 'top bottom', end: 'bottom top', scrub: true } });
+  }
+
+  const inv = { blackPoint: 200, whitePoint: 25 };
+  const pos = (x, y, width, height) => ({ x, y, width, height });
+  const left = L('video', GROW, Object.assign(desktop ? pos(-8, 8, 36, 90) : pos(-22, 52, 70, 48), inv, { xSquares: 125, ySquares: 150 }), { loop: false });
+  const right = L('video', GROW, Object.assign(desktop ? pos(62, 40, 24, 58) : pos(52, 64, 52, 36), inv, { xSquares: 125, ySquares: 150 }), { loop: false, flipX: true });
+  const giraffes = L('video', HERD, Object.assign(desktop ? pos(8, 52, 50, 38) : pos(-4, 72, 92, 26), inv, { xSquares: 200, ySquares: 120 }));
+  const w = desktop ? 20 : 50;
+  const eg3 = L('video', EGRETS, { x: desktop ? -20 : -50, y: desktop ? 39 : 40, width: w, height: w, hUnit: 'vw', blackPoint: 255, whitePoint: 0, xSquares: 140, ySquares: 140 });
+  slatCanvas($('#proScene'), [left, right, giraffes, eg3], { bg: '#120c07', fill: '#f0e2d4' });
+  egretFlight(eg3, -w, 100, desktop ? 7 : 5, 2, $('#prologue'));
+
+  // wavy column gradient that turns the dark into the cream of the next section
+  const tex = document.createElement('canvas');
+  tex.width = 600; tex.height = 200;
+  const g = tex.getContext('2d'), rand = seeded(11);
+  for (let i = 0; i < 600; i += 4) {
+    const lift = .5 + .3 * Math.sin(i / 600 * 2.2 * Math.PI + 1.3) + rand() * .12;
+    const grad = g.createLinearGradient(0, 0, 0, 200);
+    grad.addColorStop(0, 'rgb(4,4,4)');
+    grad.addColorStop(Math.min(.95, Math.max(.05, .6 - lift * .4)), 'rgb(60,60,60)');
+    grad.addColorStop(1, '#fff');
+    g.fillStyle = grad;
+    g.fillRect(i, 0, 4, 200);
+  }
+  slatCanvas($('#band'), [L('canvas', tex, { xSquares: 150, ySquares: 40, blackPoint: 255, whitePoint: 0 })], { bg: '#120c07', fill: '#edd9cf' });
+}
+
+/* ---------- section 3 ---------- */
+function initWhy() {
+  const start = reduced ? null : { blackPoint: 256, whitePoint: 255 };
+  const bird = L('video', EGRETS, Object.assign({ xSquares: 140, ySquares: 140, bgOpacity: 0 }, start || { blackPoint: 200, whitePoint: 55 }));
+  const treeCfg = () => Object.assign({ gamma: .6, xSquares: 170, ySquares: 150, bgOpacity: 0 }, start || { blackPoint: 30, whitePoint: 235 });
+  const top = L('image', ACACIA, treeCfg(), { flipX: true });
+  const bottom = L('image', ACACIA, treeCfg());
+  const section = $('#why');
+  const RECTS = [[bird, [130, 102, 317, 316], [52, 0, 46, 18]], [top, [1110, 35, 300, 452], [62, 1, 34, 13]], [bottom, [15, 560, 200, 301], [2, 86, 30, 12]]];
+  let flight = null;
+  const position = () => {
+    const vw = $('.why-sticky').clientWidth, vh = $('.why-sticky').clientHeight;
+    const u = Math.min(vw / 1440, vh / 900), ox = (vw - 1440 * u) / 2, oy = (vh - 900 * u) / 2;
+    for (const [layer, d, m] of RECTS) {
+      const [x, y, width, height] = desktop ? [(ox + d[0] * u) / vw * 100, (oy + d[1] * u) / vh * 100, d[2] * u / vw * 100, d[3] * u / vh * 100] : m;
+      Object.assign(layer.config, { x, y, width, height });
+    }
+    if (!reduced) {
+      if (flight) flight.kill();
+      flight = gsap.fromTo(bird.config, { x: -bird.config.width }, { x: 100, duration: 7, ease: 'none', repeat: -1, repeatDelay: 2, paused: !onScreen });
+    }
+  };
+  let onScreen = false;
+  slatCanvas($('#whyScene'), [top, bottom, bird], { bg: '#edd9cf', fill: '#29190c' });
+  position();
+  new IntersectionObserver(([en]) => { onScreen = en.isIntersecting; if (flight) flight.paused(!onScreen); }).observe(section);
+  addEventListener('resize', position);
+  ScrollTrigger.create({ trigger: section, start: 'top bottom-=40', end: 'bottom top', onToggle: s => $('.sound').classList.toggle('ink', s.isActive) });
+  if (reduced) return;
+
+  const draw = { trigger: section, start: 'top 80%', end: 'top -60%', scrub: true };
+  gsap.to(bird.config, { blackPoint: 200, whitePoint: 55, ease: 'none', scrollTrigger: Object.assign({}, draw) });
+  gsap.to([top.config, bottom.config], { blackPoint: 30, whitePoint: 235, ease: 'none', scrollTrigger: Object.assign({}, draw) });
+
+  if (!desktop) {
+    $$('.card').forEach(card => gsap.from(card, {
+      scale: 0, rotationY: -90, rotation: -25, duration: durL, delay: delayReveal, ease: 'Out', transformPerspective: 1000,
+      scrollTrigger: { trigger: card, start: 'top 90%', toggleActions: 'play none none reset' }
+    }));
+    return;
+  }
+  gsap.fromTo('.title', { scale: 0 }, { scale: 1, ease: 'InOut', scrollTrigger: { trigger: section, start: 'top 70%', end: 'top -40%', scrub: true } });
+  const rand = seeded(3), sign = () => rand() < .5 ? -1 : 1;
+  const tl = gsap.timeline({ scrollTrigger: { trigger: section, start: 'top top', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true } });
+  $$('.card').forEach((card, i) => {
+    const rx = (10 * rand() + 20) * sign(), ry = 5 * sign(), rot = (5 * rand() + 5) * sign();
+    const frameLeft = () => ($('.why-sticky').clientWidth - $('.why-frame').offsetWidth) / 2;
+    tl.fromTo(card,
+      { x: () => innerWidth - (frameLeft() + card.offsetLeft) + 40, xPercent: rx, yPercent: ry + 75 + (i % 2 ? -15 : 15), rotation: rot },
+      { x: 0, xPercent: 0, yPercent: 0, rotation: 0, ease: 'Out', duration: 1 }, i * .45);
+  });
+  tl.to({}, { duration: .35 });
+}
+
+/* ---------- text ---------- */
+function initText() {
+  if (reduced) return;
+  $$('.dots').forEach(el => {
+    const split = new SplitText(el, { type: 'words' });
+    gsap.from(split.words, { scale: 0, opacity: 0, yPercent: gsap.utils.wrap([-150, 75, -75, 150]), duration: durL, stagger: { each: .025, from: 'random' }, ease: 'Out',
+      scrollTrigger: { trigger: el, start: 'top bottom', once: true } });
+  });
+  const quote = new SplitText('.quote', { type: 'words,chars' });
+  gsap.from(quote.chars, { opacity: .1, stagger, ease: 'Out', scrollTrigger: { trigger: '.quote', start: 'top 75%', end: 'bottom 60%', scrub: true } });
+}
+
+function initMagnetic() {
+  if (reduced || !matchMedia('(hover: hover)').matches) return;
+  $$('.mag').forEach(el => {
+    el.addEventListener('mousemove', e => {
+      const r = el.getBoundingClientRect();
+      const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+      gsap.to(el, { x: dx * .35, y: dy * .35, rotation: dx / r.width * 4, duration: .6, ease: 'power3.out', overwrite: 'auto' });
+    });
+    el.addEventListener('mouseleave', () => gsap.to(el, { x: 0, y: 0, rotation: 0, duration: 1.2, ease: 'elastic.out(1,.3)', overwrite: 'auto' }));
+  });
+}
+
+const sound = $('.sound');
+sound.onclick = () => sound.setAttribute('aria-pressed', !sound.classList.toggle('off'));
+
+Promise.all([
+  document.fonts.load('700 100px Syncopate'),
+  document.fonts.load('600 40px "Cormorant Garamond"'),
+  document.fonts.load('20px "Krona One"'),
+  document.fonts.ready
+]).catch(() => {}).then(() => {
+  initScrollVideo();
+  initHeroMotion();
+  initScenes();
+  initWhy();
+  initText();
+  initMagnetic();
+  ScrollTrigger.refresh();
+});
+})();
+</script>
+<a class="dg-back" href="index.html" style="position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:100;padding:3px 14px 4px;border-radius:10px 10px 0 0;background:rgba(0,0,0,.55);color:#fff;font:600 11px/14px system-ui,sans-serif;letter-spacing:.04em;text-decoration:none;white-space:nowrap">&larr; Design Gallery</a>
+</body>
+</html>
