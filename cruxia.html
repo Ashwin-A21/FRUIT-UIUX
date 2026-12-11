@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cruxia Creative Studio</title>
+<meta name="description" content="Cruxia: budget-based website design with a free demo first, from $89.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdfdfc;--ink:#1f1f21;--navy:#041024;--muted:#8d8d90;--chip:#f1f1f0;--orange:#ff6a13;--red:#e8340f;--cream:#f6e7d4;--ease:cubic-bezier(.2,.8,.2,1)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.wrap{width:min(1200px,100% - 64px);margin:0 auto}
+h1,h2,h3,.disp{font-family:"Space Grotesk",system-ui,sans-serif}
+
+nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0;gap:16px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{height:40px;width:auto}
+.brand span{font-size:13px;font-weight:600;line-height:1.2;border-left:1px solid #ddd;padding-left:14px}
+.links{display:flex;align-items:center;gap:32px;font-size:15px;font-weight:600}
+.links a:not(.btn){position:relative}
+.links a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.links a:not(.btn):hover::after{transform:scaleX(1)}
+.btn{display:inline-block;background:#000;color:#fff;padding:11px 25px;border-radius:5px;font-weight:600;font-size:15px;transition:background .25s,transform .25s var(--ease)}
+.btn:hover{background:var(--orange);transform:translateY(-2px)}
+
+.hero{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:24px;min-height:clamp(540px,calc(100svh - 330px),680px)}
+h1{font-size:clamp(66px,9.4vw,136px);line-height:.92;letter-spacing:-.035em}
+h1 span{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+h1 i{display:block;font-style:normal;animation:rise 1s var(--ease) both}
+h1 span:nth-child(2) i{animation-delay:.09s}
+h1 span:nth-child(3) i{animation-delay:.18s}
+h1 b{color:var(--orange)}
+@keyframes rise{from{transform:translateY(110%)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px;list-style:none}
+.chips li{background:var(--chip);color:var(--muted);font-size:13px;font-weight:500;padding:6px 11px;border-radius:4px;text-transform:uppercase;transition:background .25s,color .25s}
+.chips li:hover{background:var(--ink);color:#fff}
+
+.toy{position:relative;display:grid;grid-template-columns:66px 1fr 66px;grid-template-rows:1fr auto;align-items:center;height:100%;max-height:560px;min-height:480px}
+.side{display:flex;flex-direction:column;align-items:center;gap:12px;font-size:12px;color:#a9a9ab}
+.pick{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:16px;border:1.5px solid transparent;transition:border-color .2s,transform .2s var(--ease),background .2s}
+.pick:hover{transform:scale(1.14);background:var(--chip)}
+.pick[aria-pressed="true"]{border-color:var(--ink)}
+.dot{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.tool svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.stage{position:relative;height:100%;min-height:400px;cursor:grab;touch-action:pan-y}
+.stage:active{cursor:grabbing}
+.stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+.shadow{position:absolute;left:50%;bottom:7%;width:200px;height:34px;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.16),rgba(0,0,0,0))}
+.play{position:absolute;right:30px;top:14px;z-index:2;background:#fff;border:1.5px solid #d9d9d7;border-radius:99px;padding:7px 16px;font-size:13px;font-weight:600;rotate:8deg;box-shadow:0 6px 18px rgba(0,0,0,.06);transition:rotate .3s var(--ease),scale .3s var(--ease)}
+.play:hover{rotate:-3deg;scale:1.06}
+.spin{grid-column:2;width:min(290px,100%);margin:6px auto 0;-webkit-appearance:none;appearance:none;height:13px;border-radius:99px;background:var(--chip);cursor:pointer}
+.spin::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.28)}
+.spin::-moz-range-thumb{width:17px;height:17px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.28)}
+.nogl .toy{display:none}
+.nogl .hero{grid-template-columns:1fr}
+
+.strip{position:relative;overflow:hidden;height:390px;background:var(--navy)}
+.wave{position:absolute;left:0;right:0;top:-1px;height:12px;z-index:2;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='12'%3E%3Cpath d='M0 0H44V6C33 6 33 12 22 12S11 6 0 6Z' fill='%23fdfdfc'/%3E%3C/svg%3E") repeat-x}
+.track{display:flex;height:100%;width:max-content;animation:slide 45s linear infinite}
+.strip:hover .track,.strip:focus-within .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.tile{position:relative;flex:none;width:290px;height:100%;margin-right:-2px;overflow:hidden;transform:skewX(-5deg)}
+.tile>*{position:absolute;inset:0 -22px;transform:skewX(5deg)}
+.tile img{width:calc(100% + 44px);height:100%;object-fit:cover;transition:scale .7s var(--ease)}
+.tile:hover img{scale:1.08}
+.tile small{inset:auto 0 22px;text-align:center;color:#fff;font-weight:600;font-size:14px;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.word{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:8px;font:700 54px/.95 "Space Grotesk",sans-serif;letter-spacing:-.03em;padding:0 30px}
+.word em{font:600 14px Inter,sans-serif;letter-spacing:0;font-style:normal}
+
+section.block{padding:130px 0 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:52px}
+h2{font-size:clamp(42px,6vw,80px);line-height:.95;letter-spacing:-.035em}
+.head p{max-width:34ch;color:#636366;line-height:1.55}
+.rows{list-style:none;border-top:1px solid #e6e6e4}
+.rows li{border-bottom:1px solid #e6e6e4}
+.rows a{display:grid;grid-template-columns:70px 1fr 1fr 40px;align-items:center;gap:20px;padding:30px 8px;transition:padding .4s var(--ease),background .3s}
+.rows a:hover{padding-left:24px;background:#f6f6f4}
+.rows .n{font-size:13px;color:var(--muted)}
+.rows h3{font-size:clamp(22px,2.6vw,34px);letter-spacing:-.02em}
+.rows p{color:#636366;font-size:15px;line-height:1.5}
+.rows .go{font-size:24px;transition:rotate .4s var(--ease),color .3s}
+.rows a:hover .go{rotate:45deg;color:var(--orange)}
+.peek{position:fixed;left:0;top:0;width:200px;height:250px;object-fit:cover;border-radius:10px;pointer-events:none;z-index:20;opacity:0;scale:.8;transition:opacity .25s,scale .35s var(--ease);box-shadow:0 20px 50px rgba(0,0,0,.2)}
+.peek.on{opacity:1;scale:1}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.steps li{background:var(--chip);border-radius:14px;padding:26px 24px 30px;transition:transform .35s var(--ease),background .3s,color .3s}
+.steps li:hover{transform:translateY(-8px) rotate(-1deg);background:var(--orange);color:#fff}
+.steps b{display:block;font:700 56px "Space Grotesk",sans-serif;margin-bottom:34px}
+.steps h3{font-size:21px;margin-bottom:8px}
+.steps p{font-size:14px;line-height:1.55;opacity:.8}
+.contact{margin-top:130px;background:var(--navy);color:#fff;padding:100px 0 70px}
+.contact h2{font-size:clamp(46px,8vw,112px)}
+.contact h2 b{color:var(--orange)}
+.contact p{margin:26px 0 34px;color:#aab2c3;max-width:46ch;line-height:1.6}
+.contact .btn{background:var(--orange);padding:16px 30px}
+.contact .btn:hover{background:var(--red)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:80px;padding-top:26px;border-top:1px solid rgba(255,255,255,.14);font-size:14px;color:#aab2c3}
+.foot div{display:flex;gap:26px}
+.foot a:hover{color:#fff}
+
+@media (max-width:960px){
+  .hero{grid-template-columns:1fr;padding:20px 0 36px;min-height:0}
+  .toy{height:500px}
+  .steps{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  .wrap{width:calc(100% - 36px)}
+  .brand span{display:none}
+  .brand img{height:30px}
+  .links{gap:14px;font-size:13px}
+  .links a[href="#featured"],.links a[href="#process"]{display:none}
+  .btn{padding:9px 16px;font-size:13px}
+  .toy{grid-template-columns:42px 1fr 42px;height:440px;min-height:0}
+  .stage{min-height:0}
+  .pick{width:32px;height:32px}
+  .play{right:auto;left:50%;translate:-50% 0;top:0}
+  .toy{padding-top:34px}
+  .strip{height:300px}
+  .tile{width:215px}
+  .word{font-size:40px}
+  .head{flex-direction:column;align-items:flex-start}
+  .rows a{grid-template-columns:34px 1fr 24px;gap:12px}
+  .rows p{grid-column:2}
+  .rows .go{grid-column:3;grid-row:1}
+  .steps{grid-template-columns:1fr}
+  .contact{padding-bottom:56px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  h1 i{animation:none}
+  .track{animation:none}
+  .strip{overflow-x:auto}
+}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <nav>
+    <a class="brand" href="#top" id="top"><img src="assets/cruxia/logo.png" alt="Cruxia"><span>Creative<br>Studio</span></a>
+    <div class="links">
+      <a href="#featured">Featured</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a class="btn" href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div>
+      <h1><span><i>Web<b>.</b></i></span><span><i>Design<b>.</b></i></span><span><i>Brands<b>.</b></i></span></h1>
+      <ul class="chips"><li>Websites</li><li>Stores</li><li>Portfolios</li><li>Catalogues</li><li>Motion</li></ul>
+    </div>
+
+    <div class="toy">
+      <div class="side" id="left"></div>
+      <div class="stage" id="stage" role="img" aria-label="Cru, the Cruxia mascot. Drag to turn it."><div class="shadow"></div></div>
+      <div class="side" id="right"><span>body</span></div>
+      <button class="play" id="play" type="button">Play with Cru 🍊</button>
+      <input class="spin" id="spin" type="range" min="-180" max="180" value="-18" aria-label="Turn the mascot">
+    </div>
+  </div>
+</header>
+
+<div class="strip" id="featured">
+  <div class="wave" aria-hidden="true"></div>
+  <div class="track" id="track">
+    <a class="tile" href="#services"><img src="assets/cruxia/websites.webp" alt="Business website on a laptop and phone"><small>Custom websites</small></a>
+    <a class="tile" href="#contact" style="background:var(--orange);color:#fff"><div class="word">Free<br>demo<br>first<em>See it before you pay</em></div></a>
+    <a class="tile" href="#services"><img src="assets/cruxia/ecommerce.webp" alt="Online store on a phone beside a shopping bag"><small>Online stores</small></a>
+    <a class="tile" href="#services"><img src="assets/cruxia/portfolio.webp" alt="Portfolio on a tablet with printed brochures"><small>Portfolios &amp; catalogues</small></a>
+    <a class="tile" href="#contact" style="background:var(--cream);color:var(--navy)"><div class="word">from<br>$89<em>Planned around your budget</em></div></a>
+    <a class="tile" href="#services"><img src="assets/cruxia/celebration.webp" alt="Anniversary page on a phone with roses"><small>Wishing &amp; anniversary sites</small></a>
+    <a class="tile" href="#services"><img src="assets/cruxia/branding.webp" alt="Brand stationery on a table"><small>Brand visuals</small></a>
+    <a class="tile" href="#process" style="background:#7b5cff;color:#fff"><div class="word">Zero<br>temp-<br>lates<em>Designed from scratch</em></div></a>
+    <a class="tile" href="#services"><img src="assets/cruxia/animation.webp" alt="Glossy orange ribbon sculpture"><small>Motion</small></a>
+  </div>
+</div>
+
+<main>
+  <section class="block wrap" id="services">
+    <div class="head">
+      <h2>What we<br>make.</h2>
+      <p>Cruxia is a web design studio. Every page is designed from scratch and planned around your budget.</p>
+    </div>
+    <ul class="rows">
+      <li><a href="#contact" data-img="websites"><span class="n">01</span><h3>Custom website design</h3><p>Small business sites built around your brand. Fast, mobile-first and easy to update.</p><span class="go">↗</span></a></li>
+      <li><a href="#contact" data-img="ecommerce"><span class="n">02</span><h3>Online store design</h3><p>Your products shown properly, with a short path from looking to ordering on a phone.</p><span class="go">↗</span></a></li>
+      <li><a href="#contact" data-img="webdesign"><span class="n">03</span><h3>Portfolio websites</h3><p>A calm place that lets the work speak, for photographers, makers and freelancers.</p><span class="go">↗</span></a></li>
+      <li><a href="#contact" data-img="portfolio"><span class="n">04</span><h3>Catalogues &amp; brochures</h3><p>Your range, menu or company profile as pages people can share with one link.</p><span class="go">↗</span></a></li>
+      <li><a href="#contact" data-img="celebration"><span class="n">05</span><h3>Wishing &amp; anniversary sites</h3><p>A birthday, a proposal, ten years together: a page made for one moment.</p><span class="go">↗</span></a></li>
+      <li><a href="#contact" data-img="animation"><span class="n">06</span><h3>Brand visuals &amp; motion</h3><p>Promo videos, animations and visuals that make people stop scrolling.</p><span class="go">↗</span></a></li>
+    </ul>
+    <img class="peek" id="peek" alt="" src="assets/cruxia/websites.webp">
+  </section>
+
+  <section class="block wrap" id="process">
+    <div class="head">
+      <h2>Four steps,<br>zero templates.</h2>
+      <p>You see a free demo of your site before you pay for anything.</p>
+    </div>
+    <ol class="steps">
+      <li><b>1</b><h3>Say hello</h3><p>Tell us about your brand, what you sell and your budget.</p></li>
+      <li><b>2</b><h3>Free demo</h3><p>We build a demo of your site so you can see the direction first.</p></li>
+      <li><b>3</b><h3>We craft it</h3><p>Design, motion, mobile layout and speed. You review, we refine.</p></li>
+      <li><b>4</b><h3>Go live</h3><p>Your domain, your site, ready to share.</p></li>
+    </ol>
+  </section>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let's build your<br>brand <b>premium.</b></h2>
+    <p>Websites from $89, built to your budget. The price is agreed before we start.</p>
+    <a class="btn" href="mailto:connect@cruxia.tech">Get a free demo</a>
+    <div class="foot">
+      <span>&copy; 2026 Cruxia</span>
+      <div>
+        <a href="mailto:connect@cruxia.tech">connect@cruxia.tech</a>
+        <a href="https://www.instagram.com/cruxia.tech/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://wa.me/919947469726" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// the strip loops by showing its set of tiles twice
+const track = document.getElementById('track');
+[...track.children].forEach(t => { const c = t.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1; track.appendChild(c); });
+// photo that follows the pointer over the services list
+const peek = document.getElementById('peek');
+if (matchMedia('(hover: hover) and (min-width: 961px)').matches) {
+  document.querySelectorAll('.rows a').forEach(a => {
+    a.addEventListener('pointerenter', () => { peek.src = `assets/cruxia/${a.dataset.img}.webp`; peek.classList.add('on'); });
+    a.addEventListener('pointermove', e => { peek.style.translate = `${Math.min(e.clientX + 28, innerWidth - 216)}px ${e.clientY - 125}px`; });
+    a.addEventListener('pointerleave', () => peek.classList.remove('on'));
+  });
+}
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+const fail = () => document.body.classList.add('nogl');
+try {
+const THREE = await import('three');
+const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js');
+const stage = document.getElementById('stage');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.NeutralToneMapping ?? THREE.ACESFilmicToneMapping;
+stage.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(renderer), .04).texture;
+const camera = new THREE.PerspectiveCamera(28, 1, .1, 50);
+const sun = new THREE.DirectionalLight(0xffffff, 1.1);
+sun.position.set(3, 4, 5);
+scene.add(sun);
+
+const mat = (color, extra) => new THREE.MeshPhysicalMaterial(Object.assign({ color, roughness: .38, clearcoat: .6, clearcoatRoughness: .25, envMapIntensity: .85 }, extra));
+const mesh = (geo, material, parent, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(geo, material); m.position.set(x, y, z); parent.add(m); return m; };
+
+/* body: one turned profile, shared by the shirt and the face screen */
+const PROFILE = [[0, -1.02], [.34, -1], [.6, -.88], [.76, -.62], [.82, -.28], [.81, .1], [.76, .45], [.66, .74], [.5, .96], [.28, 1.09], [0, 1.13]];
+const curve = new THREE.SplineCurve(PROFILE.map(p => new THREE.Vector2(...p)));
+const samples = curve.getPoints(120);
+const radiusAt = y => { let i = samples.findIndex(p => p.y >= y); if (i < 1) i = 1; const a = samples[i - 1], b = samples[i]; return a.x + (b.x - a.x) * ((y - a.y) / (b.y - a.y || 1)); };
+const slice = (y0, y1, grow, start = Math.PI, length = Math.PI * 2) => {
+  const pts = [];
+  for (let i = 0; i <= 28; i++) { const y = y0 + (y1 - y0) * i / 28; pts.push(new THREE.Vector2(Math.max(0, radiusAt(y)) * grow, y)); }
+  return new THREE.LatheGeometry(pts, 72, start, length);
+};
+
+const cru = new THREE.Group();
+scene.add(cru);
+const bodyMat = mat('#f7f6f3');
+mesh(new THREE.LatheGeometry(curve.getPoints(60), 72, Math.PI), bodyMat, cru);
+
+/* face screen with eyes painted on a canvas */
+const face = document.createElement('canvas');
+face.width = 512; face.height = 224;
+const fx = face.getContext('2d');
+const faceTex = new THREE.CanvasTexture(face);
+faceTex.colorSpace = THREE.SRGBColorSpace;
+mesh(slice(.14, .78, 1.025, -1.05, 2.1), mat('#ffffff', { map: faceTex, emissiveMap: faceTex, emissive: '#ffffff', emissiveIntensity: .75, transparent: true, roughness: .3, clearcoat: .35, clearcoatRoughness: .3, envMapIntensity: .25 }), cru);
+function paintFace(lookX, lookY, open, happy) {
+  fx.clearRect(0, 0, 512, 224);
+  fx.fillStyle = '#071226';
+  fx.beginPath(); fx.roundRect(6, 6, 500, 212, 104); fx.fill();
+  fx.fillStyle = fx.strokeStyle = '#ff7a1f';
+  fx.shadowColor = '#ff6a13'; fx.shadowBlur = 22;
+  for (const side of [-1, 1]) {
+    const x = 256 + side * 82 + lookX * 34, y = 112 + lookY * 24;
+    if (happy) { fx.lineWidth = 17; fx.lineCap = 'round'; fx.beginPath(); fx.arc(x, y + 14, 30, Math.PI * 1.12, Math.PI * 1.88); fx.stroke(); }
+    else { fx.beginPath(); fx.ellipse(x, y, 24, Math.max(3, 36 * open), 0, 0, Math.PI * 2); fx.fill(); }
+  }
+  fx.shadowBlur = 0;
+  faceTex.needsUpdate = true;
+}
+
+/* hands and feet */
+const limbMat = mat('#071226');
+const hands = [-1, 1].map(s => { const h = mesh(new THREE.CapsuleGeometry(.13, .26, 8, 20), limbMat, cru, s * .98, -.22, .05); h.rotation.z = s * .55; return h; });
+[-1, 1].forEach(s => mesh(new THREE.CapsuleGeometry(.14, .16, 8, 20), limbMat, cru, s * .3, -1.17, .06));
+
+/* shirts */
+const shirtCanvas = draw => {
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 256;
+  const g = c.getContext('2d'); draw(g);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  return t;
+};
+const shirtTextures = {
+  tee: shirtCanvas(g => {
+    g.fillStyle = '#ff6a13'; g.fillRect(0, 0, 1024, 256);
+    g.strokeStyle = '#fff'; g.lineWidth = 28; g.lineCap = 'round';
+    g.translate(512, 118); g.scale(.6, 1); // the shirt wraps wider than it is tall
+    g.beginPath(); g.arc(0, 0, 54, Math.PI * .28, Math.PI * 1.72); g.stroke();
+  }),
+  stripes: shirtCanvas(g => {
+    g.fillStyle = '#f6e7d4'; g.fillRect(0, 0, 1024, 256);
+    g.fillStyle = '#041024'; for (let y = 18; y < 256; y += 62) g.fillRect(0, y, 1024, 28);
+  }),
+  party: shirtCanvas(g => {
+    g.fillStyle = '#7b5cff'; g.fillRect(0, 0, 1024, 256);
+    const colors = ['#ffd23f', '#ff6a13', '#ffffff', '#3ddc97'];
+    for (let i = 0; i < 130; i++) { g.fillStyle = colors[i % 4]; g.beginPath(); g.arc((i * 137) % 1024, (i * 89) % 256, 9, 0, 7); g.fill(); }
+  })
+};
+const shirtMat = mat('#ffffff', { roughness: .75, clearcoat: 0, side: THREE.DoubleSide });
+const shirt = mesh(slice(-.74, -.04, 1.03), shirtMat, cru);
+
+/* hats */
+const hats = { none: new THREE.Group(), cap: new THREE.Group(), beanie: new THREE.Group(), cone: new THREE.Group() };
+Object.values(hats).forEach(h => cru.add(h));
+const dome = (r, sy, material, parent, y) => { const m = mesh(new THREE.SphereGeometry(r, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2), material, parent, 0, y, 0); m.scale.y = sy; return m; };
+// bare head: an antenna with the diamond from the Cruxia logo
+mesh(new THREE.CylinderGeometry(.025, .025, .3, 12), limbMat, hats.none, 0, 1.24, 0);
+const gem = mesh(new THREE.OctahedronGeometry(.13), mat('#ff6a13', { emissive: '#ff4d00', emissiveIntensity: .35 }), hats.none, 0, 1.48, 0);
+const capMat = mat('#e8340f', { roughness: .65 });
+dome(.62, .72, capMat, hats.cap, .84);
+const brim = mesh(new THREE.CylinderGeometry(.4, .4, .05, 40), capMat, hats.cap, 0, .86, .55);
+brim.scale.z = .85; brim.rotation.x = .1;
+mesh(new THREE.SphereGeometry(.07, 20, 12), capMat, hats.cap, 0, 1.29, 0);
+const wool = mat('#16315c', { roughness: .9, clearcoat: 0 });
+dome(.63, .9, wool, hats.beanie, .82);
+mesh(new THREE.TorusGeometry(.61, .085, 16, 64), wool, hats.beanie, 0, .84, 0).rotation.x = Math.PI / 2;
+mesh(new THREE.SphereGeometry(.14, 24, 16), mat('#f6e7d4', { roughness: 1, clearcoat: 0 }), hats.beanie, 0, 1.46, 0);
+mesh(new THREE.ConeGeometry(.34, .7, 48), mat('#ffd23f'), hats.cone, .08, 1.38, 0).rotation.z = -.14;
+mesh(new THREE.SphereGeometry(.09, 20, 12), mat('#7b5cff'), hats.cone, .13, 1.75, 0);
+
+/* controls */
+const HATS = [['none', '◇', 'Antenna'], ['cap', '🧢', 'Cap'], ['beanie', '❄️', 'Beanie'], ['cone', '🎉', 'Party hat']];
+const SHIRTS = [['none', '○', 'No shirt'], ['tee', '👕', 'Cruxia tee'], ['stripes', '≡', 'Stripes'], ['party', '✨', 'Confetti']];
+const BODIES = [['#f7f6f3', 'White'], ['#ff7a24', 'Orange'], ['#1b2c4f', 'Navy'], ['#f2dcc0', 'Cream'], ['#8fe0bd', 'Mint'], ['#b9a7ff', 'Lilac']];
+const START = { hat: 'none', shirt: 'tee', body: 0 };
+const look = { ...START };
+let hop = 0, happyUntil = 0, targetYaw = -18 * Math.PI / 180, yaw = targetYaw - (reduced ? 0 : 2.4);
+
+const button = (parent, label, content, onClick) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'pick'; b.title = label; b.setAttribute('aria-label', label);
+  b.innerHTML = content;
+  b.addEventListener('click', onClick);
+  parent.appendChild(b);
+  return b;
+};
+const left = document.getElementById('left'), right = document.getElementById('right');
+const title = (parent, text) => { const s = document.createElement('span'); s.textContent = text; parent.appendChild(s); };
+title(left, 'hat');
+const hatButtons = HATS.map(([key, icon, label]) => button(left, label, icon, () => set({ hat: key })));
+title(left, 'shirt');
+const shirtButtons = SHIRTS.map(([key, icon, label]) => button(left, label, icon, () => set({ shirt: key })));
+const bodyButtons = BODIES.map(([color, label], i) => button(right, label + ' body', `<span class="dot" style="background:${color}"></span>`, () => set({ body: i })));
+const rnd = list => list[Math.floor(Math.random() * list.length)];
+const tool = (label, path, onClick) => button(right, label, `<svg viewBox="0 0 24 24">${path}</svg>`, onClick).classList.add('tool');
+tool('Reset', '<path d="M4 4v6h6M4.5 10a8 8 0 1 1 .6 6"/>', () => { set(START); turn(-18); });
+tool('Shuffle', '<path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3"/>', () => set({ hat: rnd(HATS)[0], shirt: rnd(SHIRTS)[0], body: Math.floor(Math.random() * BODIES.length) }));
+
+function set(change) {
+  Object.assign(look, change);
+  for (const key in hats) hats[key].visible = key === look.hat;
+  shirt.visible = look.shirt !== 'none';
+  if (shirt.visible) { shirtMat.map = shirtTextures[look.shirt]; shirtMat.needsUpdate = true; }
+  bodyMat.color.set(BODIES[look.body][0]);
+  hatButtons.forEach((b, i) => b.setAttribute('aria-pressed', HATS[i][0] === look.hat));
+  shirtButtons.forEach((b, i) => b.setAttribute('aria-pressed', SHIRTS[i][0] === look.shirt));
+  bodyButtons.forEach((b, i) => b.setAttribute('aria-pressed', i === look.body));
+  hop = reduced ? 0 : Math.max(hop, .6);
+}
+set({});
+hop = 0;
+
+const slider = document.getElementById('spin');
+const turn = deg => { targetYaw = deg * Math.PI / 180; slider.value = deg; };
+slider.addEventListener('input', () => { targetYaw = slider.value * Math.PI / 180; });
+let drag = null;
+stage.addEventListener('pointerdown', e => { drag = { x: e.clientX, yaw: +slider.value, moved: false }; stage.setPointerCapture(e.pointerId); });
+stage.addEventListener('pointermove', e => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x;
+  if (Math.abs(dx) > 4) drag.moved = true;
+  if (drag.moved) turn(((drag.yaw + dx * .8 + 180) % 360 + 360) % 360 - 180);
+});
+const jump = () => { hop = 1; happyUntil = performance.now() + 1100; };
+stage.addEventListener('pointerup', () => { if (drag && !drag.moved) jump(); drag = null; });
+stage.addEventListener('pointercancel', () => { drag = null; });
+document.getElementById('play').addEventListener('click', () => { jump(); yaw -= Math.PI * 2; });
+
+let mx = 0, my = 0;
+addEventListener('pointermove', e => {
+  const r = stage.getBoundingClientRect();
+  mx = THREE.MathUtils.clamp((e.clientX - r.left - r.width / 2) / 500, -1, 1);
+  my = THREE.MathUtils.clamp((e.clientY - r.top - r.height / 2) / 400, -1, 1);
+});
+
+new ResizeObserver(() => {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  if (!w || !h) return;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.position.set(0, .12, Math.max(7.2, 5.6 / camera.aspect));
+  camera.updateProjectionMatrix();
+}).observe(stage);
+
+let visible = true, last = 0, ex = 0, ey = 0;
+new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(stage);
+renderer.setAnimationLoop(now => {
+  if (!visible) return;
+  const dt = Math.min((now - last) / 1000, .05); last = now;
+  const t = now / 1000;
+  yaw += (targetYaw - yaw) * Math.min(1, dt * 5);
+  ex += (mx - ex) * Math.min(1, dt * 8); ey += (my - ey) * Math.min(1, dt * 8);
+  hop = Math.max(0, hop - dt * 1.7);
+  const air = Math.sin((1 - hop) * Math.PI) * (hop > 0 ? .34 : 0);
+  const bob = reduced ? 0 : Math.sin(t * 1.8) * .05;
+  cru.position.y = bob + air;
+  cru.rotation.set(ey * .08, yaw + ex * .22, reduced ? 0 : Math.sin(t * .9) * .025);
+  cru.scale.set(1, 1 + Math.sin(hop * Math.PI * 2) * .05, 1);
+  hands.forEach((h, i) => { const s = i ? 1 : -1; h.rotation.z = s * (.55 + air * 2.6 + (reduced ? 0 : Math.sin(t * 1.8 + i) * .07)); });
+  gem.rotation.y = t * 1.4;
+  const blink = !reduced && t % 3.6 > 3.46 ? .1 : 1;
+  paintFace(ex, ey, blink, now < happyUntil);
+  renderer.render(scene, camera);
+});
+} catch (error) {
+  console.warn(error);
+  fail();
+}
+</script>
+<a class="dg-back" href="index.html" style="position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:100;padding:3px 14px 4px;border-radius:10px 10px 0 0;background:rgba(0,0,0,.55);color:#fff;font:600 11px/14px system-ui,sans-serif;letter-spacing:.04em;text-decoration:none;white-space:nowrap">&larr; Design Gallery</a>
+</body>
+</html>
