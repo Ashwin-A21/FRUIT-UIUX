@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GROWW — Lights Off</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--y:#ffec10;--night:#070706;--bone:#e9e6da}
+html{scroll-behavior:smooth;background:var(--night)}
+body{font-family:Archivo,system-ui,sans-serif;color:var(--y);overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+h2,h3{font-stretch:72%;font-weight:900;text-transform:uppercase;line-height:.92}
+
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:none}
+.ui{position:absolute;z-index:3}
+.logo{left:28px;top:24px;width:110px;height:auto;filter:invert(1) sepia(1) saturate(30) hue-rotate(5deg)}
+.sw{right:24px;top:22px;display:flex;gap:8px}
+.sw button,.pill{border:2px solid currentColor;border-radius:30px;padding:9px 16px;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.sw button[aria-pressed="true"]{background:var(--y);color:var(--night)}
+nav{left:0;right:0;bottom:30px;display:flex;justify-content:center;gap:6px;flex-wrap:wrap;padding:0 14px}
+nav button{font-weight:900;font-stretch:72%;font-size:clamp(16px,2.6vw,30px);text-transform:uppercase;padding:6px 14px;opacity:.38;transition:opacity .25s}
+nav button[aria-current="true"],nav button:hover{opacity:1}
+.hint{left:28px;top:50%;writing-mode:vertical-rl;rotate:180deg;font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;opacity:.6}
+.lit .logo{filter:none}
+.lit{color:#0b0b09}
+.lit .sw button[aria-pressed="true"]{background:#0b0b09;color:var(--y)}
+
+.show{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:100vh;min-height:100svh;padding:0 clamp(18px,6vw,96px);border-top:1px solid #ffffff12}
+.stand{position:relative;height:min(84vh,760px);display:flex;align-items:center;justify-content:center}
+.stand::before{content:"";position:absolute;left:50%;top:0;width:min(560px,100%);height:100%;translate:-50% 0;background:linear-gradient(#fff6b02e,#fff6b005 75%,transparent);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);filter:blur(6px);opacity:0;transition:opacity .5s .1s}
+.stand::after{content:"";position:absolute;left:50%;top:0;width:110px;height:26px;translate:-50% 0;border-radius:60px 60px 4px 4px;background:#2a2a26;box-shadow:0 8px 24px 2px transparent;transition:box-shadow .5s}
+.stand canvas{position:relative;max-width:88%;max-height:70%;filter:brightness(.05) drop-shadow(0 36px 26px #000);transition:filter .9s .15s}
+.on .stand::before{opacity:1;animation:flick 1s steps(1)}
+.on .stand::after{box-shadow:0 8px 30px 6px #fff2a0aa}
+.on .stand canvas{filter:brightness(1.05) drop-shadow(0 36px 26px #000)}
+@keyframes flick{0%{opacity:0}12%{opacity:.8}18%{opacity:.1}30%{opacity:1}38%{opacity:.3}46%{opacity:1}}
+.say{color:var(--bone);max-width:44ch;justify-self:center}
+.say .n{font-size:12px;font-weight:800;letter-spacing:.3em;color:var(--y)}
+.say h2{font-size:clamp(52px,8vw,128px);margin:14px 0 22px;color:var(--y)}
+.say p{font-size:16px;line-height:1.7;opacity:.78}
+.say .pill{margin-top:28px;color:var(--y)}
+.show:nth-of-type(even) .say{order:-1}
+
+.shelf{padding:clamp(80px,11vw,170px) clamp(16px,5vw,72px);border-top:1px solid #ffffff12}
+.shelf h2{font-size:clamp(46px,7.5vw,112px)}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+.row figure{position:relative}
+.row img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 8px 8px;filter:brightness(.1) saturate(.4);transition:filter .8s}
+.row figure:nth-child(2) img{transition-delay:.18s}
+.row figure:nth-child(3) img{transition-delay:.36s}
+.row figure:nth-child(4) img{transition-delay:.54s}
+.on .row img{filter:none}
+.row img:hover{filter:brightness(1.12)!important;transition-delay:0s!important}
+.row figcaption{margin-top:14px;text-align:center;font-weight:800;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--bone)}
+.end{background:var(--y);color:#0b0b09;text-align:center;padding:100px 16px 110px}
+.end img{display:block;width:min(420px,70%);margin:0 auto 36px}
+.end small{display:block;margin-top:30px;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+
+@media (max-width:760px){.logo{left:16px;top:18px;width:74px}.sw{right:12px;top:14px}.sw button{padding:8px 11px;font-size:10px}.hint{display:none}
+  .show{grid-template-columns:1fr;align-content:center;padding-bottom:60px}.stand{height:62svh}.show:nth-of-type(even) .say{order:0}.row{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="hero" id="hero">
+  <canvas id="c" aria-label="A dark room with a hanging lamp. Move to aim the light at the garment."></canvas>
+  <img class="ui logo" src="assets/groww/logo.svg" alt="GROWW">
+  <div class="ui sw">
+    <button type="button" id="back" aria-pressed="false">See the back</button>
+    <button type="button" id="lights" aria-pressed="false">Lights on</button>
+  </div>
+  <p class="ui hint">Move the lamp · scroll for more</p>
+  <nav class="ui" id="nav" aria-label="Choose a piece"></nav>
+</header>
+<main id="shows"></main>
+<section class="shelf lazy" aria-label="Black Dog tees">
+  <h2>After hours,<br>four washes</h2>
+  <div class="row">
+    <figure><img src="assets/groww/tee-lilac.webp" alt="Washed lilac tee" loading="lazy"><figcaption>Lilac</figcaption></figure>
+    <figure><img src="assets/groww/tee-moss.webp" alt="Washed moss tee" loading="lazy"><figcaption>Moss</figcaption></figure>
+    <figure><img src="assets/groww/tee-plum.webp" alt="Washed plum tee" loading="lazy"><figcaption>Plum</figcaption></figure>
+    <figure><img src="assets/groww/tee-sand.webp" alt="Washed sand tee" loading="lazy"><figcaption>Sand</figcaption></figure>
+  </div>
+</section>
+<footer class="end"><img src="assets/groww/logo.svg" alt="GROWW"><a class="pill" href="#hero">Switch the lamp off again</a><small>Design concept · No checkout yet</small></footer>
+<a href="index.html" style="position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:100;padding:3px 14px 4px;border-radius:10px 10px 0 0;background:rgba(127,127,127,.55);color:#fff;font:600 11px/14px system-ui,sans-serif;letter-spacing:.04em;text-decoration:none;white-space:nowrap">&larr; Design Gallery</a>
+<script src="assets/groww/cutouts.js"></script>
+<script src="assets/groww/garment.js"></script>
+<script>
+const hero = document.getElementById('hero'), cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const art = PIECES.map(p => [garment(p.id, 'front'), garment(p.id, 'back')]);
+const room = document.createElement('canvas'), rx = room.getContext('2d');     // the lit room
+const mask = document.createElement('canvas'), mc = mask.getContext('2d');     // where the lamp falls, kept small so it stays soft
+let W, H, D, idx = 0, seeBack = false, lit = 0, want = 0, mx, my, tx, ty, touched = 0, enter = 0, last = performance.now();
+function size() {
+  D = Math.min(devicePixelRatio || 1, 1.6); W = hero.clientWidth; H = hero.clientHeight;
+  cv.width = room.width = W * D; cv.height = room.height = H * D;
+  mask.width = Math.ceil(W / 14); mask.height = Math.ceil(H / 14);
+  if (mx === undefined) { mx = tx = W * .5; my = ty = H * .45; }
+}
+addEventListener('resize', size); size();
+const move = e => { const r = cv.getBoundingClientRect(); tx = e.clientX - r.left; ty = Math.max(H * .22, e.clientY - r.top); touched = performance.now(); };
+cv.addEventListener('pointermove', move); cv.addEventListener('pointerdown', move);
+const dust = [...Array(70)].map(() => ({ u: Math.random(), v: Math.random() * 2 - 1, s: .3 + Math.random(), r: .5 + Math.random() * 1.4 }));
+
+PIECES.forEach((p, i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.textContent = p.short; b.setAttribute('aria-current', i === 0);
+  b.onclick = () => { idx = i; enter = 0; [...nav.children].forEach((x, j) => x.setAttribute('aria-current', j === i)); };
+  nav.append(b);
+});
+document.getElementById('back').onclick = e => { seeBack = !seeBack; e.target.textContent = seeBack ? 'See the front' : 'See the back'; e.target.setAttribute('aria-pressed', seeBack); };
+document.getElementById('lights').onclick = e => {
+  want = want ? 0 : 1; e.target.setAttribute('aria-pressed', !!want); e.target.textContent = want ? 'Lights off' : 'Lights on';
+  hero.classList.toggle('lit', !!want);
+};
+
+function box(img) {
+  const e = 1 - Math.pow(1 - enter, 3), tall = H > W;
+  const h = Math.min(H * (tall ? .5 : .6), W * .9 * img.height / img.width), w = h * img.width / img.height;
+  return { w, h, x: W / 2, y: H * (tall ? .58 : .55) - h / 2 + (1 - e) * 40, a: calm ? 0 : Math.sin(performance.now() * .0011) * .018 + (1 - e) * .08 };
+}
+function draw(c, img, shadow) {
+  const b = box(img);
+  c.save(); c.translate(b.x, b.y - b.w * .08); c.rotate(b.a);
+  c.strokeStyle = '#0b0b09'; c.lineWidth = Math.max(4, b.w * .012); c.lineCap = 'round';
+  c.beginPath(); c.moveTo(-b.w * .025, -b.w * .04); c.bezierCurveTo(-b.w * .02, -b.w * .1, b.w * .05, -b.w * .08, b.w * .015, -b.w * .035); c.lineTo(0, b.w * .14); c.stroke();
+  if (shadow) { c.shadowColor = '#0009'; c.shadowBlur = 44 * D; c.shadowOffsetY = 26 * D; }
+  c.drawImage(img, -b.w / 2, b.w * .08, b.w, b.h);
+  c.restore();
+}
+function scene(side) {
+  rx.setTransform(D, 0, 0, D, 0, 0);
+  const g = rx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#ffec10'); g.addColorStop(1, '#eec400');
+  rx.fillStyle = g; rx.fillRect(0, 0, W, H);
+  // the piece's name, painted on the wall either side of the garment (above and below it on a phone)
+  const word = (PIECES[idx].short === 'Bazaar' ? 'Bazaar Jacket' : PIECES[idx].short).toUpperCase().split(' ');
+  rx.fillStyle = '#0b0b09'; rx.textAlign = 'center'; rx.textBaseline = 'middle';
+  const tall = H > W, room_ = tall ? W * .86 : (W - box(art[idx][side]).w) / 2 * .84;
+  rx.font = `900 100px Archivo, Arial Narrow, sans-serif`;
+  const fs = Math.min(H * (tall ? .11 : .26), 100 * room_ / Math.max(...word.map(w => rx.measureText(w).width)));
+  rx.font = `900 ${fs}px Archivo, Arial Narrow, sans-serif`;
+  const side_ = (W - box(art[idx][side]).w) / 4;
+  word.forEach((w, i) => rx.fillText(w, tall ? W / 2 : (i ? W - side_ : side_), tall ? H * (i ? .84 : .24) : H * .54));
+  draw(rx, art[idx][side], true);
+}
+
+function frame(now) {
+  requestAnimationFrame(frame);
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  if (scrollY > H) return;
+  if (now - touched > 3500 && !calm) { tx = W / 2 + Math.sin(now * .0006) * W * .18; ty = H * .52 + Math.sin(now * .0009) * H * .16; }   // left alone, the lamp drifts
+  mx += (tx - mx) * Math.min(1, dt * 7); my += (ty - my) * Math.min(1, dt * 7);
+  enter = Math.min(1, enter + dt * 1.6);
+  lit += (want - lit) * Math.min(1, dt * 6);
+
+  // the lamp hangs from the ceiling and turns to face the pointer
+  const lx = W / 2, ly = Math.max(56, H * .1), ang = Math.atan2(my - ly, mx - lx), len = Math.hypot(mx - lx, my - ly);
+  const R = Math.min(W, H) * (H > W ? .46 : .32), mouth = 26;
+  const ax = lx + Math.cos(ang) * 30, ay = ly + Math.sin(ang) * 30, nx = -Math.sin(ang), ny = Math.cos(ang);
+  const cone = (c, spread) => { c.beginPath(); c.moveTo(ax + nx * mouth, ay + ny * mouth); c.lineTo(mx + nx * spread, my + ny * spread);
+    c.lineTo(mx - nx * spread, my - ny * spread); c.lineTo(ax - nx * mouth, ay - ny * mouth); c.closePath(); };
+
+  ctx.setTransform(D, 0, 0, D, 0, 0);
+  ctx.fillStyle = '#070706'; ctx.fillRect(0, 0, W, H);
+  ctx.globalAlpha = .08; draw(ctx, art[idx][0]); ctx.globalAlpha = 1;          // a faint shape in the dark
+
+  const k = mask.width / W;
+  mc.setTransform(1, 0, 0, 1, 0, 0); mc.clearRect(0, 0, mask.width, mask.height);
+  mc.setTransform(k, 0, 0, mask.height / H, 0, 0);
+  const beam = mc.createLinearGradient(ax, ay, mx, my); beam.addColorStop(0, 'rgba(0,0,0,.3)'); beam.addColorStop(.6, 'rgba(0,0,0,.35)'); beam.addColorStop(1, 'rgba(0,0,0,0)');
+  mc.fillStyle = beam; cone(mc, R * .8); mc.fill();
+  const pool = mc.createRadialGradient(mx, my, R * .3, mx, my, R * 1.15);
+  pool.addColorStop(0, '#000'); pool.addColorStop(1, 'rgba(0,0,0,0)');
+  mc.fillStyle = pool; mc.fillRect(0, 0, W, H);
+  if (lit > .01) { mc.fillStyle = `rgba(0,0,0,${lit})`; mc.fillRect(0, 0, W, H); }
+
+  scene(seeBack ? 1 : 0);
+  rx.setTransform(1, 0, 0, 1, 0, 0);
+  rx.globalCompositeOperation = 'destination-in';
+  rx.drawImage(mask, 0, 0, room.width, room.height);
+  rx.globalCompositeOperation = 'source-over';
+  ctx.drawImage(room, 0, 0, W, H);
+
+  const dim = 1 - lit;
+  ctx.save();                                                   // haze and dust in the beam
+  ctx.globalCompositeOperation = 'lighter';
+  const haze = ctx.createLinearGradient(ax, ay, mx, my);
+  haze.addColorStop(0, `rgba(255,240,150,${.2 * dim})`); haze.addColorStop(1, 'rgba(255,240,150,0)');
+  ctx.fillStyle = haze; cone(ctx, R * .72); ctx.fill();
+  for (const d of dust) {
+    if (!calm) d.u = (d.u + dt * .03 * d.s) % 1;
+    const w = mouth + (R * .7 - mouth) * d.u, x = ax + (mx - ax) * d.u + nx * w * d.v, y = ay + (my - ay) * d.u + ny * w * d.v + Math.sin(now * .001 * d.s + d.v * 9) * 6;
+    ctx.fillStyle = `rgba(255,246,200,${.4 * dim * (1 - Math.abs(d.v)) * Math.sin(d.u * Math.PI)})`;
+    ctx.beginPath(); ctx.arc(x, y, d.r, 0, 7); ctx.fill();
+  }
+  ctx.restore();
+
+  const metal = lit > .5 ? '#0b0b09' : '#34342e';
+  ctx.strokeStyle = metal; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(lx, 0); ctx.lineTo(lx, ly); ctx.stroke();
+  ctx.save(); ctx.translate(lx, ly); ctx.rotate(ang);
+  ctx.fillStyle = metal; ctx.beginPath(); ctx.moveTo(-14, -12); ctx.lineTo(30, -28); ctx.lineTo(30, 28); ctx.lineTo(-14, 12); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#fff6b8'; ctx.beginPath(); ctx.ellipse(30, 0, 7, 26, 0, 0, 7); ctx.fill();
+  ctx.restore();
+}
+requestAnimationFrame(frame);
+
+// further down: each piece waits under its own lamp, which comes on as you reach it
+const main = document.getElementById('shows');
+PIECES.forEach((p, i) => {
+  const s = document.createElement('section'); s.className = 'show lazy';
+  s.innerHTML = `<div class="stand"></div><div class="say"><span class="n">0${i + 1} / 0${PIECES.length}</span><h2>${p.short.replace(' ', '<br>')}</h2><p>${p.text}</p><button type="button" class="pill">Turn it round</button></div>`;
+  const stand = s.firstChild; let back = false, img = garment(p.id, 'front'); stand.append(img);
+  const other = garment(p.id, 'back');
+  s.querySelector('.pill').onclick = () => { const next = back ? img : other; stand.firstChild.replaceWith(next); back = !back; };
+  main.append(s);
+});
+const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on', e.isIntersecting)), { threshold: .35 });
+document.querySelectorAll('.lazy').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

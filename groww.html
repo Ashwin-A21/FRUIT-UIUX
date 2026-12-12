@@ -25,7 +25,7 @@ nav div a{background:var(--ink);color:var(--y);padding:9px 16px;border-radius:40
 .intro{height:640vh;position:relative}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(ellipse 70% 65% at 50% 46%,#fff45c,var(--y) 70%)}
 .stage canvas,.stage .flat,.giant{position:absolute;inset:0}
-.stage canvas{z-index:2;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.stage canvas{z-index:2;width:100%;height:100%;touch-action:pan-y}
 .flat{z-index:3;pointer-events:none}
 .flat svg{position:absolute;overflow:visible;fill:var(--ink)}
 .giant{z-index:1;display:flex;justify-content:space-between;align-items:center;padding:0 3vw;font-weight:900;font-stretch:62%;text-transform:uppercase;line-height:.82;font-size:min(11.5vw,24vh);opacity:0;pointer-events:none}
@@ -373,7 +373,7 @@ function size() {
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(W, H, false);
   camera.aspect = W / H; camera.position.z = H / 2 / Math.tan(15 * Math.PI / 180); camera.updateProjectionMatrix();   // 1 world unit = 1 screen pixel
   const lw = Math.min(760, W * .9), s = lw / 936;
-  logo.style.width = lw + 'px'; logo.style.left = (W - lw) / 2 + 'px'; logo.style.top = (H - 497 * s) / 2 + 'px';
+  logo.style.width = lw + 'px'; logo.style.left = (W - lw) / 2 + 'px'; logo.style.top = Math.max(72, (H - 497 * s) / 2 - H * .09) + 'px';
 }
 size(); addEventListener('resize', size);
 
@@ -391,20 +391,33 @@ function simulate(dyaw) {
     for (let k = 0; k < 3; k++) {
       const d = data[i * 4 + k];
       const near = (data[(c > 0 ? i - 1 : i) * 4 + k] + data[(c < CX - 1 ? i + 1 : i) * 4 + k] + data[(r > 0 ? i - CX : i) * 4 + k] + data[(r < CY - 1 ? i + CX : i) * 4 + k]) / 4;
-      vel[i * 3 + k] = (vel[i * 3 + k] + (near - d) * .3 - d * (.012 + .25 * (1 - free) ** 2)) * .91;
+      vel[i * 3 + k] = (vel[i * 3 + k] + (near - d) * .36 - d * (.016 + .25 * (1 - free) ** 2)) * .85;
     }
     if (!calm) { vel[i * 3] -= dyaw * 16 * free * -y / 1000; vel[i * 3 + 2] += dyaw * 70 * free * x / width; }   // trails behind a turn
     if (poke) {
       const q = Math.hypot(x - poke.x, y - poke.y) / 170;
-      if (q < 1) { const f = (1 - q * q) ** 2 * free; vel[i * 3] += poke.vx * f * .07; vel[i * 3 + 1] += poke.vy * f * .05; vel[i * 3 + 2] -= Math.min(90, Math.hypot(poke.vx, poke.vy)) * f * .13 * poke.side; }
+      if (q < 1) { const f = (1 - q * q) ** 2 * free; vel[i * 3] += poke.vx * f * .03; vel[i * 3 + 1] += poke.vy * f * .012; vel[i * 3 + 2] -= Math.min(90, Math.hypot(poke.vx, poke.vy)) * f * .09 * poke.side; }
     }
   }
   for (let i = 0; i < CX * CY * 3; i++) data[(i / 3 | 0) * 4 + i % 3] += vel[i];
-  if (grab) for (let i = 0; i < CX * CY; i++) {
-    const [x, y] = nodeXY(i, width), q = Math.hypot(x - grab.x, y - grab.y) / 300;
-    if (q >= 1) continue;
-    const f = (1 - q * q) ** 2 * (.25 + .75 * held_(i)), to = [grab.dx, grab.dy, 70 * grab.side];
-    for (let k = 0; k < 3; k++) { const m = (to[k] * f - data[i * 4 + k]) * f * .45; data[i * 4 + k] += m; vel[i * 3 + k] *= 1 - f * .5; }
+  // Cloth hardly stretches. A pull swings everything that hangs below the shoulders, and creases it.
+  if (grab) {
+    const len = Math.hypot(grab.dx, grab.dy), hold = Math.max(.25, -grab.y / 1000 - .1);
+    const ux = len ? grab.dx / len : 1, uy = len ? grab.dy / len : 0;
+    for (let i = 0; i < CX * CY; i++) {
+      const [x, y] = nodeXY(i, width);
+      const hang = Math.min(1.25, Math.max(0, -y / 1000 - .1) / hold) ** 1.3;          // more swing the lower it is
+      const wide = Math.exp(-(((x - grab.x) / 520) ** 2)), local = Math.exp(-((x - grab.x) ** 2 + (y - grab.y) ** 2) / 36000);
+      const w = Math.max(hang * wide, local * held_(i));
+      if (w < .02) continue;
+      const crease = Math.sin((-uy * (x - grab.x) + ux * (y - grab.y)) * .045);      // folds run along the pull
+      const to = [
+        grab.dx * hang * wide,
+        grab.dx * grab.dx / 1100 * hang * wide + (grab.dy > 0 ? .55 : .08) * grab.dy * local,   // lifts as it swings; barely stretches downwards
+        grab.side * len * (.22 * local + .28 * crease * Math.exp(-((x - grab.x) ** 2 + (y - grab.y) ** 2) / 120000)) * held_(i)
+      ];
+      for (let k = 0; k < 3; k++) { data[i * 4 + k] += (to[k] - data[i * 4 + k]) * w * .2; vel[i * 3 + k] *= 1 - w * .3; }
+    }
   }
   poke = null;
 }
@@ -431,16 +444,16 @@ canvas.addEventListener('pointerdown', e => {
 canvas.addEventListener('pointermove', e => {
   if (grab) {
     let dx = (e.clientX - grab.sx) / grab.g / grab.c, dy = -(e.clientY - grab.sy) / grab.g;
-    const len = Math.hypot(dx, dy), k = len ? 260 * Math.tanh(len / 260) / len : 0;       // cloth resists the further it is pulled
+    const len = Math.hypot(dx, dy), k = len ? 130 * Math.tanh(len / 190) / len : 0;       // it only gives so far
     grab.dx = dx * k; grab.dy = dy * k;
   } else if (drag === null && !calm) {
     const hit = onCloth(e);
     if (hit && hit.inside && lastPoint) poke = { x: hit.x, y: hit.y, vx: hit.x - lastPoint.x, vy: hit.y - lastPoint.y, side: hit.side };
     lastPoint = hit;
-    canvas.style.cursor = hit && hit.inside ? 'grab' : 'ew-resize';
+    canvas.style.cursor = hit && hit.inside ? 'grab' : '';
   }
   mx = e.clientX / W - .5; if (drag !== null) { spinV = (e.clientX - drag) * .009; spin += spinV; drag = e.clientX; } });
-const release = () => { drag = null; grab = null; canvas.style.cursor = 'grab'; held = performance.now(); };
+const release = () => { drag = null; grab = null; canvas.style.cursor = ''; held = performance.now(); };
 canvas.addEventListener('pointerup', release); canvas.addEventListener('pointercancel', release);
 const flip = document.getElementById('flip');
 flip.onclick = () => { view = view ? 0 : 1; spin = 0; flip.textContent = view ? 'See the front' : 'See the back'; };

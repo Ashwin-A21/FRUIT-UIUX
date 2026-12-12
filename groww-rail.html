@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GROWW — The Rail</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--y:#ffec10;--ink:#0b0b09;--wall:#e7e3d8}
+html{scroll-behavior:smooth}
+body{overflow-x:clip}
+.hero{position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;background:radial-gradient(ellipse 60% 55% at 50% 42%,#f4f1e8,var(--wall) 75%)}
+body{font-family:Archivo,system-ui,sans-serif;color:var(--ink);background:var(--wall);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.top{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:22px 28px;z-index:5}
+.top img{width:110px;display:block}
+.top p{font-weight:800;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.floor{position:absolute;inset:auto 0 0;height:28%;background:var(--y);box-shadow:inset 0 16px 24px -16px #0004}
+.rail{position:absolute;left:0;right:0;top:25%;height:6px;background:var(--ink);border-radius:9px;box-shadow:0 14px 18px -8px #0005}
+.room{position:absolute;inset:0;touch-action:pan-y;cursor:grab;perspective:1600px;user-select:none}
+.room.drag{cursor:grabbing}
+.item{position:absolute;left:50%;top:calc(25% - 13px);width:0;height:0;color:var(--ink);transform-style:preserve-3d}
+.swing{position:absolute;left:0;top:0;transform-origin:0 6px}
+.turn{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.hk{position:absolute;width:var(--hw);left:calc(var(--hw) / -2);top:0}
+.face{position:absolute;backface-visibility:hidden;filter:drop-shadow(0 26px 18px #0000004d);pointer-events:none}
+.face.b{transform:rotateY(180deg)}
+.face canvas{display:block;width:100%;height:100%}
+.info{position:absolute;left:28px;right:28px;bottom:28px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;z-index:4;pointer-events:none}
+.info h1{font-size:clamp(30px,5.4vw,76px);font-stretch:72%;font-weight:900;text-transform:uppercase;line-height:.95}
+.info p{font-size:14px;margin-top:10px;max-width:40ch}
+.acts{display:flex;gap:8px;pointer-events:auto;flex-wrap:wrap;justify-content:flex-end}
+.acts button{background:var(--ink);color:var(--y);border-radius:30px;padding:12px 18px;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.acts button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (max-width:700px){.top{padding:16px}.top img{width:80px}.top p{font-size:10px}.info{left:16px;right:16px;bottom:30px;flex-direction:column;align-items:flex-start}}
+section.more{padding:clamp(70px,9vw,140px) clamp(16px,5vw,72px)}
+.more h2{font-size:clamp(40px,6.5vw,96px);font-stretch:72%;font-weight:900;text-transform:uppercase;line-height:.95}
+.more > p{margin-top:14px;font-size:15px;max-width:44ch}
+.pair{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:48px}
+.card{border-top:3px solid var(--ink);padding-top:26px;position:relative}
+.card .views{display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:start}
+.card figure{text-align:center}
+.card canvas{width:100%;height:auto;max-height:340px;object-fit:contain;filter:drop-shadow(0 22px 16px #0000003d);transition:rotate .5s,translate .5s;transform-origin:50% 0}
+.card figure:hover canvas{rotate:-2.5deg;translate:0 -6px}
+.card figcaption{font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;margin-top:14px}
+.card footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px}
+.card h3{font-size:24px;font-stretch:72%;font-weight:900;text-transform:uppercase}
+.card button,.end a{background:var(--ink);color:var(--y);border-radius:30px;padding:11px 17px;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.shelf{background:var(--ink);color:var(--y)}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px;border-bottom:10px solid var(--y);padding-bottom:0}
+.row figure{position:relative}
+.row img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px 10px 0 0;transition:translate .4s}
+.row figure:hover img{translate:0 -10px}
+.row figcaption{position:absolute;left:10px;top:10px;background:var(--y);color:var(--ink);border-radius:20px;padding:5px 11px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.end{background:var(--y);text-align:center;padding:90px 16px 110px}
+.end img{width:min(420px,70%);display:block;margin:0 auto 34px}
+.end small{display:block;margin-top:30px;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+@media (max-width:900px){.pair{grid-template-columns:1fr}.row{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<section class="hero" id="top">
+<div class="floor"></div>
+<div class="rail"></div>
+<main class="room" id="room" aria-label="A clothing rail. Drag to slide the hangers."></main>
+<header class="top"><img src="assets/groww/logo.svg" alt="GROWW"><p>Drag the rail · tap to flip</p></header>
+<div class="info">
+  <div><h1 id="name"></h1><p id="text"></p></div>
+  <div class="acts"><button type="button" id="prev">&larr; Prev</button><button type="button" id="flip">Turn it round</button><button type="button" id="next">Next &rarr;</button></div>
+</div>
+</section>
+<section class="more" aria-label="Front and back">
+  <h2>Off the rail</h2>
+  <p>Every piece from both sides. Pick one to send it back to the rail.</p>
+  <div class="pair" id="pair"></div>
+</section>
+<section class="more shelf" aria-label="Black Dog tees">
+  <h2>Folded on the shelf</h2>
+  <p>The Black Dog tee in four washes.</p>
+  <div class="row">
+    <figure><img src="assets/groww/tee-lilac.webp" alt="Washed lilac tee" loading="lazy"><figcaption>Lilac</figcaption></figure>
+    <figure><img src="assets/groww/tee-moss.webp" alt="Washed moss tee" loading="lazy"><figcaption>Moss</figcaption></figure>
+    <figure><img src="assets/groww/tee-plum.webp" alt="Washed plum tee" loading="lazy"><figcaption>Plum</figcaption></figure>
+    <figure><img src="assets/groww/tee-sand.webp" alt="Washed sand tee" loading="lazy"><figcaption>Sand</figcaption></figure>
+  </div>
+</section>
+<footer class="end"><img src="assets/groww/logo.svg" alt="GROWW"><a href="#top">Back to the rail</a><small>Design concept · No checkout yet</small></footer>
+<a href="index.html" style="position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:100;padding:3px 14px 4px;border-radius:10px 10px 0 0;background:rgba(0,0,0,.55);color:#fff;font:600 11px/14px system-ui,sans-serif;letter-spacing:.04em;text-decoration:none;white-space:nowrap">&larr; Design Gallery</a>
+<script src="assets/groww/cutouts.js"></script>
+<script src="assets/groww/garment.js"></script>
+<script>
+const room = document.getElementById('room'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const N = PIECES.length, COUNT = N * 3;            // the rail loops, so each piece appears a few times
+const items = [...Array(COUNT)].map((_, i) => {
+  const pc = PIECES[i % N], el = document.createElement('div');
+  el.className = 'item';
+  el.innerHTML = `<div class="swing"><div class="turn">${HANGER}<div class="face f"></div><div class="face b"></div></div></div>`;
+  const faces = el.querySelectorAll('.face');
+  faces[0].append(garment(pc.id, 'front')); faces[1].append(garment(pc.id, 'back'));
+  room.append(el);
+  return { el, swing: el.firstChild, turn: el.querySelector('.turn'), faces, c: CUTOUTS[pc.id], a: 0, va: 0, flipped: false, spin: 0, last: null };
+});
+
+let gap = 200, gh = 400;
+function size() {
+  gh = Math.min(innerHeight * .4, innerWidth * (innerWidth < 700 ? .64 : .36));
+  gap = Math.max(76, gh * .5);
+  items.forEach(it => {
+    const w = gh * it.c.w / it.c.h * (it.c.h > it.c.w ? 1.08 : 1);
+    const h = w * it.c.h / it.c.w;
+    it.el.style.setProperty('--hw', w * .52 + 'px');
+    it.faces.forEach(f => Object.assign(f.style, { width: w + 'px', height: h + 'px', left: -w / 2 + 'px', top: w * .1 + 'px' }));
+  });
+}
+addEventListener('resize', size); size();
+
+let pos = 0, target = 0, vel = 0, drag = null, shown = -1;
+const mod = (a, n) => ((a % n) + n) % n;
+const snap = () => { target = Math.round(target); };
+room.addEventListener('pointerdown', e => { drag = { x: e.clientX, start: e.clientX, t: target, v: 0 }; room.setPointerCapture(e.pointerId); room.classList.add('drag'); });
+room.addEventListener('pointermove', e => {
+  if (!drag) return;
+  drag.v = (e.clientX - drag.x) / gap; drag.x = e.clientX;
+  target = drag.t - (e.clientX - drag.start) / gap;
+});
+room.addEventListener('pointerup', e => {
+  if (!drag) return;
+  if (Math.abs(e.clientX - drag.start) < 6) {         // a tap: bring that hanger forward, or flip the front one
+    const off = e.clientX - innerWidth / 2;
+    if (Math.abs(off) < gh * .45) flip(); else target = Math.round(target + Math.sign(off) * Math.max(1, Math.round((Math.abs(off) - gh * .35) / gap)));
+  } else { target -= drag.v * 6; snap(); }
+  drag = null; room.classList.remove('drag');
+});
+room.addEventListener('pointercancel', () => { drag = null; room.classList.remove('drag'); snap(); });
+let wheelT;
+addEventListener('wheel', e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || scrollY > innerHeight) return; target += e.deltaX / 320; clearTimeout(wheelT); wheelT = setTimeout(snap, 160); }, { passive: true });
+function flip() { const it = items[mod(Math.round(target), COUNT)]; it.flipped = !it.flipped; it.va += .02; }
+document.getElementById('prev').onclick = () => target = Math.round(target) - 1;
+document.getElementById('next').onclick = () => target = Math.round(target) + 1;
+document.getElementById('flip').onclick = flip;
+addEventListener('keydown', e => { if (e.key === 'ArrowLeft') target = Math.round(target) - 1; if (e.key === 'ArrowRight') target = Math.round(target) + 1; });
+
+let then = performance.now();
+function frame(now) {
+  requestAnimationFrame(frame);
+  const k = Math.min(2, (now - then) / 16.7); then = now;
+  if (scrollY > innerHeight) return;
+  const before = pos;
+  pos += (target - pos) * Math.min(1, .12 * k);
+  const v = pos - before, acc = v - vel; vel = v;
+  items.forEach((it, i) => {
+    const d = mod(i - pos + COUNT / 2, COUNT) - COUNT / 2;      // distance from the middle, in hangers
+    const near = Math.max(0, 1 - Math.abs(d));                   // 1 = front and centre
+    // a damped pendulum: the rail's push swings it, gravity brings it back
+    it.va += (calm ? 0 : acc * .55 + v * .012) * k - it.a * .022 * k; it.va *= Math.pow(.955, k); it.a += it.va * k;
+    it.a = Math.max(-.32, Math.min(.32, it.a));
+    it.spin += ((it.flipped ? 180 : 0) - it.spin) * Math.min(1, .12 * k);
+    if (near === 0) it.flipped = false;
+    const side = d > 0 ? -1 : 1, e = near * near * (3 - 2 * near);
+    const x = d * gap + Math.sign(d) * Math.min(1, Math.abs(d)) * gh * .3;
+    it.el.style.transform = `translate3d(${x}px,0,${e * 120 - Math.min(5, Math.abs(d)) * 55}px)`;
+    it.el.style.zIndex = 100 - Math.round(Math.abs(d) * 10);
+    it.el.style.visibility = Math.abs(d) > COUNT / 2 - .8 ? 'hidden' : 'visible';
+    it.swing.style.transform = `rotate(${it.a}rad)`;
+    it.turn.style.transform = `rotateY(${side * 66 * (1 - e) + it.spin}deg)`;
+    it.faces.forEach(f => f.style.filter = `brightness(${.72 + .28 * e}) drop-shadow(0 26px 18px #00000040)`);
+  });
+  const idx = mod(Math.round(pos), N);
+  if (idx !== shown) { shown = idx; document.getElementById('name').textContent = PIECES[idx].name; document.getElementById('text').textContent = PIECES[idx].text; }
+}
+requestAnimationFrame(frame);
+
+PIECES.forEach((p, i) => {
+  const card = document.createElement('article'); card.className = 'card';
+  card.innerHTML = `<div class="views"><figure><figcaption>Front</figcaption></figure><figure><figcaption>Back</figcaption></figure></div><footer><h3>${p.name}</h3><button type="button">See on the rail</button></footer>`;
+  card.querySelectorAll('figure').forEach((f, n) => f.prepend(garment(p.id, n ? 'back' : 'front')));
+  card.querySelector('button').onclick = () => {
+    const now = Math.round(target); let step = mod(i - now, N); if (step > N / 2) step -= N;
+    target = now + step; scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+  };
+  document.getElementById('pair').append(card);
+});
+</script>
+</body>
+</html>
