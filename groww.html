@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GROWW Clothing</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--y:#ffec10;--ink:#0b0b0a;--paper:#fffbe0;--ease:cubic-bezier(.2,.8,.2,1)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{overflow-x:clip;scroll-behavior:smooth;background:var(--y)}
+body{font-family:Archivo,"Arial Black",Arial,sans-serif;color:var(--ink);background:var(--y)}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 26px;pointer-events:none}
+nav a{pointer-events:auto;text-decoration:none;font-weight:800;font-stretch:110%;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+nav .mark{width:112px;opacity:0;translate:0 -8px;transition:opacity .3s,translate .3s}
+nav.in .mark{opacity:1;translate:0 0}
+nav div{display:flex;gap:8px}
+nav div a{background:var(--ink);color:var(--y);padding:9px 16px;border-radius:40px}
+
+.intro{height:640vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(ellipse 70% 65% at 50% 46%,#fff45c,var(--y) 70%)}
+.stage canvas,.stage .flat,.giant{position:absolute;inset:0}
+.stage canvas{z-index:2;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.flat{z-index:3;pointer-events:none}
+.flat svg{position:absolute;overflow:visible;fill:var(--ink)}
+.giant{z-index:1;display:flex;justify-content:space-between;align-items:center;padding:0 3vw;font-weight:900;font-stretch:62%;text-transform:uppercase;line-height:.82;font-size:min(11.5vw,24vh);opacity:0;pointer-events:none}
+.giant span{display:block;white-space:nowrap}
+.giant span+span{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.info{position:absolute;z-index:4;left:26px;bottom:62px;max-width:310px;opacity:0;translate:0 14px;transition:opacity .35s,translate .35s var(--ease);pointer-events:none}
+.info.on{opacity:1;translate:0 0}
+.info h2{font-size:30px;font-weight:900;font-stretch:80%;text-transform:uppercase;line-height:1}
+.info p{font-size:14px;line-height:1.5;margin-top:8px;font-weight:500}
+.info em{display:block;margin-top:10px;font-size:12px;font-weight:600;opacity:.6}
+.info small{display:block;font-weight:800;font-size:12px;letter-spacing:.2em;margin-bottom:8px}
+.flip{position:absolute;z-index:4;right:26px;bottom:112px;background:var(--ink);color:var(--y);border-radius:30px;padding:10px 18px;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.flip.on{opacity:1;visibility:visible}
+.dots{position:absolute;z-index:4;right:26px;bottom:62px;display:flex;gap:8px;opacity:0;transition:opacity .35s}
+.dots.on{opacity:1}
+.dots button{width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);background:var(--c)}
+.dots button[aria-current=true]{outline:2px solid var(--ink);outline-offset:3px}
+.hint{position:absolute;z-index:4;left:50%;bottom:58px;translate:-50% 0;font-weight:800;font-size:12px;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap}
+.hint::after{content:"";display:block;width:2px;height:28px;background:var(--ink);margin:8px auto 0;animation:drip 1.4s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.nogl .intro{height:auto}.nogl canvas,.nogl .hint{display:none}
+
+.tw{overflow:clip;padding:24px 0;margin:-24px 0;position:relative;z-index:5}
+.tape{background:var(--ink);color:var(--y);overflow:hidden;padding:14px 0;rotate:-2deg;scale:1.04;position:relative;z-index:5}
+.tape div{display:flex;width:max-content;animation:run 22s linear infinite}
+.tape span{font-weight:900;font-stretch:62%;font-size:clamp(34px,6vw,74px);text-transform:uppercase;line-height:1;white-space:nowrap;padding-right:28px}
+@keyframes run{to{transform:translateX(-50%)}}
+
+.shop{padding:clamp(90px,12vw,170px) clamp(18px,4vw,64px) 110px}
+.shop h2{font-size:clamp(64px,14vw,210px);font-weight:900;font-stretch:62%;line-height:.82;text-transform:uppercase;margin-bottom:48px}
+.shop h2 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.card{grid-column:span 3;background:var(--ink);color:var(--y);border-radius:18px;padding:8px;display:flex;flex-direction:column;opacity:0;translate:0 40px;transition:opacity .7s,translate .7s var(--ease),rotate .35s var(--ease)}
+.card.in{opacity:1;translate:0 0}
+.card:hover{rotate:-1.2deg}
+.card:nth-child(-n+3){grid-column:span 4}
+.card figure{overflow:hidden;border-radius:12px;aspect-ratio:4/5;background:#1c1b16}
+.card img{width:100%;height:100%;object-fit:cover;transition:scale .9s var(--ease)}
+.card:hover img{scale:1.07}
+.card footer{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 8px 8px;flex:1}
+.card h3{font-size:clamp(14px,1.5vw,20px);font-weight:900;font-stretch:80%;text-transform:uppercase;line-height:1.05}
+.card .go{background:var(--y);color:var(--ink);border-radius:30px;padding:8px 13px;font-size:11px;font-weight:900;text-transform:uppercase;white-space:nowrap}
+.sw{display:flex;gap:7px}
+.sw button{width:24px;height:24px;border-radius:50%;background:var(--c);border:2px solid var(--y)}
+.sw button[aria-pressed=true]{outline:2px solid var(--y);outline-offset:2px}
+
+.end{background:var(--ink);color:var(--y);text-align:center;padding:100px 24px 110px}
+.end svg{width:min(820px,100%);fill:var(--y);margin:0 auto}
+.end p{margin-top:40px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+@media(max-width:820px){
+  .giant{flex-direction:column;justify-content:space-between;padding:70px 0 190px;font-size:min(25vw,13vh)}
+  .card,.card:nth-child(-n+3){grid-column:span 6}
+  .card:first-child{grid-column:span 12}
+  .card footer{flex-direction:column;align-items:flex-start}
+  .info{left:18px;right:18px;bottom:78px;max-width:none}
+  .info h2{font-size:24px}
+  .dots{right:auto;left:50%;translate:-50% 0;bottom:34px}
+  .dots button{width:24px;height:24px}
+  nav{padding:14px}
+  .flip{right:50%;translate:50% 0;bottom:70px;padding:8px 16px}
+  .info{bottom:118px}
+  .info small,.info em{display:none}
+  nav .mark{width:86px}
+}
+@media(prefers-reduced-motion:reduce){.tape div,.hint::after{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <a class="mark" href="#top" aria-label="GROWW home"><img src="assets/groww/logo.svg" alt="GROWW"></a>
+  <div><a href="#top">The hanger</a><a href="#shop">Shop</a></div>
+</nav>
+
+<header class="intro" id="top">
+  <div class="stage" id="stage">
+    <div class="giant" id="giant" aria-hidden="true"><span></span><span></span></div>
+    <canvas id="gl" aria-label="Rotating 3D garment on the GROWW hanger. Drag to turn it."></canvas>
+    <div class="flat" id="flat"><svg id="logo" viewBox="0 0 936 497" role="img" aria-label="GROWW"><path id="lh"/><g id="lw"></g></svg></div>
+    <div class="info" id="info"><small></small><h2></h2><p></p><em>Pull the cloth. Drag beside it to turn.</em></div>
+    <button type="button" class="flip" id="flip">See the back</button>
+    <div class="dots" id="dots"></div>
+    <div class="hint" id="hint">Scroll to get dressed</div>
+  </div>
+</header>
+
+<div class="tw"><div class="tape" aria-hidden="true"><div id="tape"></div></div></div>
+
+<main class="shop" id="shop">
+  <h2>Off the<br><em>hanger.</em></h2>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer class="end">
+  <svg viewBox="0 0 936 497" aria-label="GROWW"><path id="endlogo" fill-rule="evenodd"/></svg>
+  <p>Design concept · No checkout yet</p>
+</footer>
+
+<script src="assets/groww/cutouts.js"></script>
+<script>
+const SHAPES = {"logo":[[[439.8,58.0],[450.0,58.8],[456.0,60.8],[461.8,64.0],[469.0,71.2],[471.5,75.8],[473.5,82.5],[473.5,90.0],[470.0,99.0],[463.0,107.0],[451.2,117.0],[448.8,121.2],[447.5,127.0],[448.0,136.8],[449.8,138.0],[462.5,141.5],[473.8,148.2],[482.0,156.8],[491.5,171.2],[498.0,179.2],[508.0,189.0],[519.0,197.2],[529.2,203.5],[551.5,214.5],[614.0,240.8],[625.5,246.8],[640.0,256.8],[651.0,267.5],[660.0,281.2],[662.8,289.0],[664.2,297.5],[664.2,305.0],[663.2,310.0],[660.8,309.0],[653.5,301.5],[641.5,291.5],[629.8,283.2],[610.5,271.5],[576.8,254.0],[442.2,187.8],[387.2,214.2],[274.0,271.2],[251.8,285.0],[239.8,294.0],[222.8,309.5],[221.0,309.5],[220.0,304.2],[220.8,293.0],[224.8,280.8],[229.8,272.2],[235.2,265.5],[247.0,255.0],[256.2,248.8],[273.5,239.5],[339.8,211.8],[363.2,199.8],[371.0,194.5],[384.5,182.8],[393.8,171.8],[403.2,157.0],[410.5,149.2],[422.0,142.0],[436.2,138.0],[437.5,137.0],[438.5,122.8],[440.2,117.2],[444.2,111.2],[455.8,101.2],[461.8,94.5],[464.0,87.5],[462.8,79.2],[458.8,73.2],[453.2,69.2],[446.8,67.0],[439.5,66.8],[431.2,69.2],[424.8,74.5],[421.8,79.2],[419.5,88.0],[418.0,89.5],[413.5,89.8],[411.8,88.2],[411.2,81.8],[412.5,76.8],[415.0,72.0],[421.5,65.0],[430.5,60.0]],[[377.8,314.5],[393.5,314.8],[405.5,316.5],[417.0,320.2],[429.8,328.2],[439.0,337.2],[448.8,350.2],[454.2,363.5],[456.8,377.8],[456.8,396.8],[454.2,411.0],[448.5,425.0],[440.8,436.0],[429.5,446.0],[416.8,453.5],[404.0,458.0],[389.2,460.2],[378.5,460.2],[370.0,459.2],[357.2,456.0],[344.5,450.0],[333.8,442.2],[323.5,431.2],[317.5,420.8],[313.8,410.2],[311.2,395.2],[311.2,379.8],[314.0,363.8],[320.0,349.2],[326.2,340.2],[338.0,329.2],[348.8,322.5],[362.2,317.2]],[[220.5,316.5],[258.5,316.8],[273.8,318.5],[282.2,321.5],[288.8,325.2],[295.2,331.0],[300.0,338.0],[302.8,345.0],[304.8,356.5],[304.8,365.8],[303.8,372.2],[301.8,379.0],[297.8,386.5],[287.8,397.8],[303.8,414.5],[303.2,459.2],[229.0,385.2],[229.8,384.0],[248.8,384.2],[254.0,383.2],[259.0,380.8],[262.5,376.8],[264.8,370.0],[264.5,365.0],[262.8,360.0],[258.0,355.5],[247.5,353.5],[220.2,354.0],[220.0,458.2],[181.0,458.0],[181.0,355.8]],[[623.0,316.5],[666.5,317.0],[666.8,377.5],[668.0,377.2],[727.8,317.0],[728.8,317.2],[728.8,375.0],[729.8,375.5],[789.2,316.5],[832.5,316.8],[692.2,458.0],[691.0,457.8],[690.8,399.2],[683.8,405.2],[631.0,457.8],[629.5,457.8],[629.2,355.0],[628.2,355.0],[525.8,458.0],[524.5,457.5],[524.2,399.2],[523.2,399.2],[464.5,458.0],[463.0,458.0],[463.0,354.8],[498.5,318.2],[500.2,318.0],[500.2,376.8],[501.0,377.2],[561.2,317.0],[562.5,317.8],[562.5,375.2],[563.5,375.2]],[[125.0,317.0],[209.5,317.0],[209.5,318.2],[174.8,353.2],[126.8,353.8],[117.0,355.5],[110.2,358.5],[103.0,363.8],[96.0,372.2],[93.0,379.2],[91.8,390.8],[93.8,401.2],[97.2,408.2],[104.8,416.8],[110.2,420.2],[116.2,422.2],[138.5,423.0],[139.2,370.8],[173.5,370.8],[174.0,458.0],[173.0,459.0],[117.2,459.0],[107.2,457.8],[95.5,454.2],[84.0,448.0],[71.8,437.0],[64.0,426.8],[58.0,414.2],[54.2,397.0],[54.2,382.0],[58.0,365.5],[63.0,354.8],[66.2,349.8],[78.5,336.2],[87.2,329.5],[95.2,324.8],[109.0,319.5]],[[381.5,352.0],[376.0,352.5],[366.0,356.0],[359.5,360.2],[354.8,365.0],[350.8,372.0],[348.8,378.8],[348.8,395.5],[351.0,403.0],[354.0,408.2],[359.2,414.0],[363.2,417.0],[370.2,420.5],[376.5,422.2],[391.0,422.2],[397.8,420.2],[404.0,417.0],[407.8,414.2],[413.5,408.0],[416.5,402.2],[418.2,396.2],[419.0,388.5],[418.5,380.0],[416.8,373.2],[413.8,367.2],[406.8,359.8],[403.2,357.2],[395.5,353.8],[390.8,352.5]]]};
+const PIECES = [
+  { id: 'crane-red', name: 'Red Crane Shirt', big: ['Red', 'Crane'], text: 'Camp collar, short sleeve. Plum blossom and cranes over red and black.', c: '#a3151c' },
+  { id: 'crane-pine', name: 'Pine Crane Shirt', big: ['Pine', 'Crane'], text: 'Camp collar, short sleeve. Cranes lifting off white waves on deep green.', c: '#135043' },
+  { id: 'crane-plum', name: 'Plum Crane Shirt', big: ['Plum', 'Crane'], text: 'Camp collar, short sleeve. The same flight, on a dark plum ground.', c: '#3a2147' },
+  { id: 'bazaar-jacket', name: 'Bazaar Jacket', big: ['The', 'Bazaar'], text: 'Zip jacket with a brown collar and a market street running round the hem.', c: '#161a24' },
+];
+const $ = s => document.querySelector(s);
+const d = loops => loops.map(l => 'M' + l.map(p => p.join(' ')).join('L') + 'Z').join('');
+const HANG = SHAPES.logo.filter(l => Math.min(...l.map(p => p[1])) < 200);
+const WORD = SHAPES.logo.filter(l => !HANG.includes(l));
+$('#lh').setAttribute('d', d(HANG));
+// split the wordmark into left-to-right chunks so the letters can fall one by one
+const box = l => [Math.min(...l.map(p => p[0])), Math.max(...l.map(p => p[0]))];
+const chunks = [];
+WORD.slice().sort((a, b) => box(a)[0] - box(b)[0]).forEach(l => {
+  const [a, b] = box(l), c = chunks.at(-1);
+  if (c && a >= c.a && b <= c.b) c.loops.push(l); else chunks.push({ a, b, loops: [l] });
+});
+const letters = chunks.map(c => {
+  const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  p.setAttribute('d', d(c.loops)); p.setAttribute('fill-rule', 'evenodd'); $('#lw').append(p); return p;
+});
+$('#endlogo').setAttribute('d', d(SHAPES.logo));
+$('#tape').innerHTML = '<span>Wear it loud ✦ Hang it proud ✦ GROWW ✦</span>'.repeat(4);
+
+// shop grid
+const TEES = [['lilac', '#6f63b5'], ['moss', '#2f5a2c'], ['plum', '#3b2544'], ['sand', '#c9b68c']];
+const CARDS = [
+  { name: 'Black Dog Washed Tee', img: 'tee-lilac', tee: true },
+  { name: 'Sketch Cat Washed Tee', img: 'tom-tee' },
+  { name: 'Patchwork Sweatshirt', img: 'patch-sweat' },
+  ...PIECES.map((p, i) => ({ name: p.name, img: p.id, three: i })),
+];
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))), { threshold: .12 });
+CARDS.forEach(c => {
+  const el = document.createElement('article'); el.className = 'card';
+  el.innerHTML = `<figure><img loading="lazy" src="assets/groww/${c.img}.webp" alt="${c.name}"></figure><footer><h3>${c.name}</h3>${
+    c.tee ? '<div class="sw">' + TEES.map(([n, col], i) => `<button type="button" style="--c:${col}" data-n="${n}" aria-label="${n}" aria-pressed="${!i}"></button>`).join('') + '</div>'
+    : c.three !== undefined ? '<button type="button" class="go">See in 3D</button>' : ''}</footer>`;
+  el.querySelectorAll('.sw button').forEach(b => b.onclick = () => {
+    el.querySelector('img').src = `assets/groww/tee-${b.dataset.n}.webp`;
+    el.querySelectorAll('.sw button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  });
+  const go = el.querySelector('.go'); if (go) go.onclick = () => jump(c.three);
+  $('#grid').append(el); io.observe(el);
+});
+
+const START = .44, SEG = (1 - START) / PIECES.length;
+function jump(i) {
+  const top = $('#top');
+  window.scrollTo({ top: top.offsetTop + (top.offsetHeight - $('#stage').offsetHeight) * (START + SEG * (i + .25)), behavior: 'smooth' });
+}
+PIECES.forEach((p, i) => {
+  const b = document.createElement('button'); b.type = 'button'; b.style.setProperty('--c', p.c); b.setAttribute('aria-label', p.name); b.onclick = () => jump(i);
+  $('#dots').append(b);
+});
+addEventListener('scroll', () => $('#nav').classList.toggle('in', scrollY > innerHeight * .9 && $('#top').getBoundingClientRect().bottom > innerHeight * .5), { passive: true });
+</script>
+
+<script type="module">
+let THREE;
+try { THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js'); run(); }
+catch (e) { console.error(e); document.documentElement.classList.add('nogl'); }
+
+function run() {
+const stage = document.getElementById('stage'), canvas = document.getElementById('gl');
+const logo = document.getElementById('logo'), hangerFlat = document.getElementById('lh');
+const info = document.getElementById('info'), dots = document.getElementById('dots'), giant = document.getElementById('giant'), hint = document.getElementById('hint');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(30, 1, 10, 20000);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x665500, 1.4));
+const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(-1, 1, 1.4); scene.add(key);
+
+// ---- the hanger: a round wire hook and a rounded body, both traced from the logo ----
+const HX = 442, HY = 62;                           // top of the hook, in logo pixels
+const V = ([x, y]) => new THREE.Vector3(x - HX, HY - y, 0);
+const hanger = new THREE.Group(); scene.add(hanger);
+const lacquer = new THREE.MeshStandardMaterial({ color: 0x0d0d0c, roughness: .3, metalness: .35 });
+const hookCurve = new THREE.CatmullRomCurve3([[416,85],[419,74],[430,65],[443,61],[458,65],[468,75],[470,89],[464,101],[452,111],[444,121],[442,133],[442,150]].map(V), false, 'centripetal');
+hanger.add(new THREE.Mesh(new THREE.TubeGeometry(hookCurve, 90, 5.6, 14), lacquer));
+[0, 1].forEach(t => { const tip = new THREE.Mesh(new THREE.SphereGeometry(5.6, 14, 10), lacquer); tip.position.copy(hookCurve.getPoint(t)); hanger.add(tip); });
+// the outline below the hook: everything under y = 137
+const bodyPts = HANG[0].filter(p => p[1] >= 137);
+const bodyGeo = new THREE.ExtrudeGeometry(new THREE.Shape(bodyPts.map(([x, y]) => new THREE.Vector2(x - HX, HY - y))),
+  { depth: 6, bevelEnabled: true, bevelThickness: 8, bevelSize: 5, bevelOffset: -5, bevelSegments: 6 });
+bodyGeo.translate(0, 0, -3);
+hanger.add(new THREE.Mesh(bodyGeo, lacquer));
+
+// ---- the garments: one shared grid, wrapped onto each outline, so one shape can melt into the next ----
+const NX = 170, NY = 190, THICK = 62, COLS = NX + 1, COUNT = COLS * (NY + 1);
+const faceIndex = flip => {
+  const out = [];
+  for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
+    const a = j * COLS + i, b = a + 1, c = a + COLS, d = c + 1;
+    flip ? out.push(a, b, c, b, d, c) : out.push(a, c, b, b, c, d);
+  }
+  return out;
+};
+// nearest point on the outline, and whether the point is inside it
+function probe(px, py, poly) {
+  let inside = false, best = 1e12, bx = 0, by = 0;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [x1, y1] = poly[j], [x2, y2] = poly[i];
+    if ((y1 > py) !== (y2 > py) && px < (x2 - x1) * (py - y1) / (y2 - y1) + x1) inside = !inside;
+    const dx = x2 - x1, dy = y2 - y1, t = Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / (dx * dx + dy * dy || 1)));
+    const cx = x1 + dx * t, cy = y1 + dy * t, d = (px - cx) ** 2 + (py - cy) ** 2;
+    if (d < best) { best = d; bx = cx; by = cy; }
+  }
+  return { inside, x: bx, y: by, d: Math.sqrt(best) };
+}
+function shape(c) {
+  const k = 1000 / c.h, w = c.w * k, poly = c.poly.map(([x, y]) => [x * k, y * k]);
+  const front = new Float32Array(COUNT * 3), back = new Float32Array(COUNT * 3), uv = new Float32Array(COUNT * 2), edge = new Float32Array(COUNT), off = new Float32Array(COUNT);
+  for (let j = 0, n = 0; j <= NY; j++) for (let i = 0; i <= NX; i++, n++) {
+    let x = i / NX * w, y = j / NY * 1000;
+    const q = probe(x, y, poly);
+    if (!q.inside) { x = q.x; y = q.y; }               // points outside are drawn onto the edge, so front and back meet there
+    const d = q.inside ? q.d : 0, t = Math.min(d / 75, 1), puff = THICK * Math.sqrt(t * (2 - t));
+    const fold = (Math.sin(x * .034 + Math.sin(y * .007) * 2) * 9 * (y / 1000) + Math.sin(x * .013 - y * .016) * 6) * t;
+    front.set([x - w / 2, -y, puff + fold], n * 3);
+    back.set([x - w / 2, -y, -puff * .8 + fold], n * 3);
+    // at the very edge, sample the photo a few pixels inwards so no background shows
+    let sx = x, sy = y;
+    if (d < 5) { const m = probe(x + 4, y, poly).inside ? [4, 0] : probe(x - 4, y, poly).inside ? [-4, 0] : probe(x, y + 4, poly).inside ? [0, 4] : [0, -4]; sx += m[0]; sy += m[1]; }
+    uv.set([sx / w, 1 - sy / 1000], n * 2);
+    edge[n] = t; off[n] = q.inside ? 0 : 1;
+  }
+  const normals = (pos, flip) => {
+    const g = new THREE.BufferGeometry(); g.setIndex(faceIndex(flip)); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.computeVertexNormals();
+    return g.attributes.normal.array;
+  };
+  return { w, poly, uv, edge, off, front, back, frontN: normals(front, false), backN: normals(back, true) };
+}
+
+const VERT = `attribute vec3 posB, normB; attribute vec2 uvB; attribute float edge, edgeB, off, offB;
+uniform sampler2D uCloth; uniform float uW;
+uniform float uDress, uMorph, uTime, uCalm, uWA, uWB;
+varying vec2 vA, vB; varying vec3 vN; varying float vM, vEdge, vT, vOff;
+const int CX = 24, CY = 28;
+vec3 node(int i, int j){ return texelFetch(uCloth, ivec2(clamp(i, 0, CX - 1), clamp(j, 0, CY - 1)), 0).xyz; }
+vec3 cloth(vec2 g){ ivec2 i = ivec2(floor(g)); vec2 f = fract(g);
+  return mix(mix(node(i.x, i.y), node(i.x + 1, i.y), f.x), mix(node(i.x, i.y + 1), node(i.x + 1, i.y + 1), f.x), f.y); }
+float spring(float x){ x = clamp(x, 0., 1.); return 1. - pow(1. - x, 3.) * cos(x * 7.5); }
+void main(){
+  float t = clamp(-position.y / 1000., 0., 1.);
+  float m = smoothstep(-.22, .22, uMorph * 1.5 - .25 - t);                  // the change runs from collar to hem
+  vec3 p = mix(position, posB, m);
+  p.z *= 1. + .35 * sin(m * 3.14159);                                      // a breath of air while it changes
+  // the print is never stretched: while changing, each photo stays flat and only the outline moves
+  float flow = smoothstep(0., .12, uMorph) * (1. - smoothstep(.88, 1., uMorph));
+  vA = mix(uv, vec2(p.x / uWA + .5, 1. + p.y / 1000.), flow);
+  vB = mix(uvB, vec2(p.x / uWB + .5, 1. + p.y / 1000.), flow);
+  // dressing: comes up folded in at the shoulders, then they slide out along the hanger and the hem settles
+  float side = clamp(abs(p.x) / 520., 0., 1.);
+  float open = spring((uDress - .34 - side * .1 - t * .16) / .5);
+  p.x *= mix(.42, 1., open);
+  p.y *= mix(.9, 1., open);
+  p.z += (sin(position.x * .028) * 30. + sin(position.x * .011 + t * 4.) * 18.) * (1. - clamp(open, 0., 1.));
+  p.x += uCalm * sin(uTime * 1.3 + t * 2.4) * 6. * t * t; p.z += uCalm * sin(p.y * .012 - uTime * 1.8 + p.x * .006) * 6. * t;
+  vM = m; vT = t; vOff = mix(off, offB, m);
+  // cloth: the simulated offsets, plus their slope so that folds catch the light
+  vec2 g = clamp(vec2(p.x / uW + .5, -p.y / 1000.), 0., 1.) * vec2(float(CX - 1), float(CY - 1));
+  vec3 d = cloth(g);
+  float sx = (cloth(g + vec2(1, 0)).z - cloth(g - vec2(1, 0)).z) / (2. * uW / float(CX - 1));
+  float sy = (cloth(g - vec2(0, 1)).z - cloth(g + vec2(0, 1)).z) / (2. * 1000. / float(CY - 1)); vEdge = mix(edge, edgeB, m);
+  vec3 nn = normalize(mix(normal, normB, m));
+  nn.xy -= vec2(sx, sy) * (nn.z < 0. ? -1.4 : 1.4);
+  vN = normalize(mat3(modelMatrix) * normalize(nn));
+  p += d;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.);
+}`;
+const FRAG = `uniform sampler2D mapA, mapB; uniform float uMorph;
+varying vec2 vA, vB; varying vec3 vN; varying float vM, vEdge, vT, vOff;
+float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+  return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
+void main(){
+  vec4 a = texture2D(mapA, vA), b = texture2D(mapB, vB);
+  float front = uMorph * 1.16 - .08 - (noise(vA * vec2(34., 12.)) - .5) * .014;   // one clean line travelling down
+  float w = smoothstep(-.008, .008, front - vT);
+  // turned away (the side seam), use a soft version of the cloth instead of a stretched print
+  float sideways = 1. - smoothstep(.02, .42, vEdge);
+  a.rgb = mix(a.rgb, texture2D(mapA, vA, 5.).rgb, sideways * .85);
+  b.rgb = mix(b.rgb, texture2D(mapB, vB, 5.).rgb, sideways * .85);
+  if (a.a < .6) w = 1.; else if (b.a < .6) w = 0.;
+  if (uMorph < .001) w = 0.;
+  vec4 c = mix(a, b, w);
+  if (c.a < .6 || vOff > .985) discard;
+  vec3 N = normalize(vN); if (!gl_FrontFacing) N = -N;
+  vec3 L = normalize(vec3(-.45, .5, .75));
+  float diff = dot(N, L) * .5 + .5;
+  float sheen = pow(1. - abs(N.z), 3.);
+  vec3 col = c.rgb * (.5 + .68 * diff * diff) * (.8 + .2 * smoothstep(0., .7, vEdge));
+  col += sheen * (c.rgb * .5 + .05);
+  col = mix(col, vec3(1., .97, .8), (1. - smoothstep(.002, .009, abs(front - vT))) * step(.02, uMorph) * step(uMorph, .98));   // the stitch line
+  gl_FragColor = vec4(col, 1.);
+}`;
+const uni = { uCloth: { value: null }, uW: { value: 1000 }, uWA: { value: 1000 }, uWB: { value: 1000 }, uDress: { value: 0 }, uMorph: { value: 0 }, uTime: { value: 0 }, uCalm: { value: calm ? 0 : 1 }, mapA: { value: null }, mapB: { value: null } };
+const faces = [false, true].map(flip => {
+  const geo = new THREE.BufferGeometry(); geo.setIndex(faceIndex(flip));
+  const u = { ...uni, mapA: { value: null }, mapB: { value: null } };
+  const mesh = new THREE.Mesh(geo, new THREE.ShaderMaterial({ uniforms: u, vertexShader: VERT, fragmentShader: FRAG, side: THREE.DoubleSide }));
+  mesh.frustumCulled = false; mesh.visible = false; scene.add(mesh);
+  return { geo, u, mesh, back: flip };
+});
+
+// cut the photo to the outline, so nothing outside the garment can ever show
+const load = (src, c) => new Promise(ok => { const img = new Image(); img.onload = () => {
+  const cv = document.createElement('canvas'); cv.width = img.width; cv.height = img.height;
+  const x = cv.getContext('2d'), k = img.width / c.w;
+  x.beginPath(); c.poly.forEach(([px, py]) => x.lineTo(px * k, py * k)); x.closePath(); x.clip(); x.drawImage(img, 0, 0);
+  const t = new THREE.CanvasTexture(cv); t.anisotropy = 8; ok(t); }; img.src = src; });
+const pieces = [];
+PIECES.forEach(async (piece, i) => {
+  const c = CUTOUTS[piece.id];
+  const [front, back] = await Promise.all([load(c.front, c), load(c.back, c)]);
+  pieces[i] = { ...shape(c), tex: [front, back] };
+});
+
+let pair = '';
+function wear(a, b) {                              // load garment a onto the grid, ready to turn into b
+  const A = pieces[a], B = pieces[b];
+  faces.forEach((f, s) => {
+    const set = (name, arr, size) => f.geo.setAttribute(name, new THREE.BufferAttribute(arr, size));
+    set('position', s ? A.back : A.front, 3); set('posB', s ? B.back : B.front, 3);
+    set('normal', s ? A.backN : A.frontN, 3); set('normB', s ? B.backN : B.frontN, 3);
+    set('uv', A.uv, 2); set('uvB', B.uv, 2); set('edge', A.edge, 1); set('edgeB', B.edge, 1); set('off', A.off, 1); set('offB', B.off, 1);
+    f.u.mapA.value = A.tex[s]; f.u.mapB.value = B.tex[s];
+  });
+  uni.uWA.value = A.w; uni.uWB.value = B.w; pair = a + '-' + b;
+}
+
+// a soft shadow on the yellow wall
+const glow = document.createElement('canvas'); glow.width = glow.height = 128;
+const gx = glow.getContext('2d'), grad = gx.createRadialGradient(64, 64, 4, 64, 64, 64);
+grad.addColorStop(0, 'rgba(105,80,0,.34)'); grad.addColorStop(.55, 'rgba(105,80,0,.16)'); grad.addColorStop(1, 'rgba(105,80,0,0)');
+gx.fillStyle = grad; gx.fillRect(0, 0, 128, 128);
+const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(glow), transparent: true, depthWrite: false }));
+shadow.renderOrder = -1; scene.add(shadow);
+
+let W = 1, H = 1, portrait = false;
+function size() {
+  W = stage.clientWidth; H = stage.clientHeight; portrait = W < 820;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(W, H, false);
+  camera.aspect = W / H; camera.position.z = H / 2 / Math.tan(15 * Math.PI / 180); camera.updateProjectionMatrix();   // 1 world unit = 1 screen pixel
+  const lw = Math.min(760, W * .9), s = lw / 936;
+  logo.style.width = lw + 'px'; logo.style.left = (W - lw) / 2 + 'px'; logo.style.top = (H - 497 * s) / 2 + 'px';
+}
+size(); addEventListener('resize', size);
+
+// ---- cloth: a lattice of springs hung from the shoulders ----
+const CX = 24, CY = 28, data = new Float32Array(CX * CY * 4), vel = new Float32Array(CX * CY * 3);
+const clothTex = new THREE.DataTexture(data, CX, CY, THREE.RGBAFormat, THREE.FloatType);
+uni.uCloth.value = clothTex;
+faces.forEach(f => { f.u.uCloth = uni.uCloth; });
+const held_ = i => { const t = Math.floor(i / CX) / (CY - 1); return Math.min(1, t / .3); };   // 0 at the collar, 1 from the chest down
+const nodeXY = (i, w) => [(i % CX) / (CX - 1) * w - w / 2, -Math.floor(i / CX) / (CY - 1) * 1000];
+let grab = null, poke = null, width = 1000, lastYaw = 0, stirring = 0;
+function simulate(dyaw) {
+  for (let i = 0; i < CX * CY; i++) {
+    const c = i % CX, r = Math.floor(i / CX), free = held_(i), [x, y] = nodeXY(i, width);
+    for (let k = 0; k < 3; k++) {
+      const d = data[i * 4 + k];
+      const near = (data[(c > 0 ? i - 1 : i) * 4 + k] + data[(c < CX - 1 ? i + 1 : i) * 4 + k] + data[(r > 0 ? i - CX : i) * 4 + k] + data[(r < CY - 1 ? i + CX : i) * 4 + k]) / 4;
+      vel[i * 3 + k] = (vel[i * 3 + k] + (near - d) * .3 - d * (.012 + .25 * (1 - free) ** 2)) * .91;
+    }
+    if (!calm) { vel[i * 3] -= dyaw * 16 * free * -y / 1000; vel[i * 3 + 2] += dyaw * 70 * free * x / width; }   // trails behind a turn
+    if (poke) {
+      const q = Math.hypot(x - poke.x, y - poke.y) / 170;
+      if (q < 1) { const f = (1 - q * q) ** 2 * free; vel[i * 3] += poke.vx * f * .07; vel[i * 3 + 1] += poke.vy * f * .05; vel[i * 3 + 2] -= Math.min(90, Math.hypot(poke.vx, poke.vy)) * f * .13 * poke.side; }
+    }
+  }
+  for (let i = 0; i < CX * CY * 3; i++) data[(i / 3 | 0) * 4 + i % 3] += vel[i];
+  if (grab) for (let i = 0; i < CX * CY; i++) {
+    const [x, y] = nodeXY(i, width), q = Math.hypot(x - grab.x, y - grab.y) / 300;
+    if (q >= 1) continue;
+    const f = (1 - q * q) ** 2 * (.25 + .75 * held_(i)), to = [grab.dx, grab.dy, 70 * grab.side];
+    for (let k = 0; k < 3; k++) { const m = (to[k] * f - data[i * 4 + k]) * f * .45; data[i * 4 + k] += m; vel[i * 3 + k] *= 1 - f * .5; }
+  }
+  poke = null;
+}
+
+// screen position -> a point on the garment (in its own units), or null when off the cloth
+function onCloth(e) {
+  const mesh = faces[0].mesh, piece = pieces[shown];
+  if (!mesh.visible || !piece) return null;
+  const box = canvas.getBoundingClientRect(), g = mesh.scale.x, cos = Math.cos(mesh.rotation.y);
+  const side = cos < 0 ? -1 : 1, c = side * Math.max(.35, Math.abs(cos));
+  const x = (e.clientX - box.left - W / 2 - mesh.position.x) / g / c, y = (H / 2 - (e.clientY - box.top) - mesh.position.y) / g;
+  const w = piece.w, poly = piece.poly;
+  return { x, y, side, c, g, inside: poly && probe(x + w / 2, -y, poly).inside };
+}
+
+let drag = null, spin = 0, spinV = 0, mx = 0, held = 0, view = 0;
+let lastPoint = null;
+canvas.addEventListener('pointerdown', e => {
+  canvas.setPointerCapture(e.pointerId); canvas.style.cursor = 'grabbing';
+  const hit = onCloth(e);
+  if (hit && hit.inside) grab = { x: hit.x, y: hit.y, dx: 0, dy: 0, side: hit.side, c: hit.c, g: hit.g, sx: e.clientX, sy: e.clientY };
+  else drag = e.clientX;
+});
+canvas.addEventListener('pointermove', e => {
+  if (grab) {
+    let dx = (e.clientX - grab.sx) / grab.g / grab.c, dy = -(e.clientY - grab.sy) / grab.g;
+    const len = Math.hypot(dx, dy), k = len ? 260 * Math.tanh(len / 260) / len : 0;       // cloth resists the further it is pulled
+    grab.dx = dx * k; grab.dy = dy * k;
+  } else if (drag === null && !calm) {
+    const hit = onCloth(e);
+    if (hit && hit.inside && lastPoint) poke = { x: hit.x, y: hit.y, vx: hit.x - lastPoint.x, vy: hit.y - lastPoint.y, side: hit.side };
+    lastPoint = hit;
+    canvas.style.cursor = hit && hit.inside ? 'grab' : 'ew-resize';
+  }
+  mx = e.clientX / W - .5; if (drag !== null) { spinV = (e.clientX - drag) * .009; spin += spinV; drag = e.clientX; } });
+const release = () => { drag = null; grab = null; canvas.style.cursor = 'grab'; held = performance.now(); };
+canvas.addEventListener('pointerup', release); canvas.addEventListener('pointercancel', release);
+const flip = document.getElementById('flip');
+flip.onclick = () => { view = view ? 0 : 1; spin = 0; flip.textContent = view ? 'See the front' : 'See the back'; };
+
+const clamp = v => Math.min(1, Math.max(0, v)), ease = v => (v = clamp(v)) * v * (3 - 2 * v), mix = (a, b, t) => a + (b - a) * t;
+let smooth = null, shown = -1, last = performance.now();
+function frame(now) {
+  requestAnimationFrame(frame);
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  const r = stage.parentElement.getBoundingClientRect();
+  if (r.bottom < 0) return;
+  const target = clamp(-r.top / Math.max(1, r.height - H));
+  smooth = smooth === null || calm ? target : smooth + (target - smooth) * (1 - Math.exp(-dt * 8));
+  const p = smooth, N = PIECES.length;
+
+  // which piece is on the hanger, and how far it has turned into the next one
+  const q = clamp((p - START) / (1 - START)) * N, n = Math.min(N - 1, Math.floor(q));
+  const morph = n < N - 1 ? clamp((q - n - .4) / .6) : 0, turn = ease(morph);
+  const next = Math.min(N - 1, n + 1), index = morph > .5 ? next : n;
+
+  // logo -> hanger -> dressed
+  const fly = ease((p - .1) / .17), dress = clamp((p - .25) / (START - .27));
+  letters.forEach((l, i) => { const k = ease((p - .03 - i * .016) / .13); l.style.transform = `translateY(${k * k * 620}px) rotate(${k * (i % 2 ? 14 : -16)}deg)`; l.style.transformOrigin = `${chunks[i].a + 80}px 390px`; l.style.opacity = 1 - clamp((k - .7) / .3); });
+  const useGL = p > .085;
+  hangerFlat.style.opacity = useGL ? 0 : 1; hanger.visible = useGL;
+
+  const ready = pieces[n] && pieces[next];
+  if (ready && pair !== n + '-' + next) wear(n, next);
+  const gw = pieces[n] ? mix(pieces[n].w, (pieces[next] || pieces[n]).w, turn) : 1000;
+  const gh = Math.min(H * (portrait ? .52 : .72), W * (portrait ? .92 : .5) * 1000 / gw);   // garment height on screen
+  const g = gh / 1000, hs = .56 * gw / 444 * g;                                             // hanger scale on screen
+  const hookY = H / 2 - Math.max(H * (portrait ? .2 : .11), (H - gh * 1.04) / 2 - (portrait ? 60 : 0));
+
+  const s0 = parseFloat(logo.style.width) / 936;
+  const from = { x: parseFloat(logo.style.left) + HX * s0 - W / 2, y: H / 2 - (parseFloat(logo.style.top) + HY * s0), s: s0 };
+  const size_ = mix(from.s, hs, fly);
+  hanger.position.set(mix(from.x, 0, fly), mix(from.y, hookY, fly), 0); hanger.scale.setScalar(size_);
+
+  if (drag === null) { spin += spinV; spinV *= .92; if (now - held > 2500) spin = mix(spin, Math.round(spin / (Math.PI * 2)) * Math.PI * 2, 1 - Math.exp(-dt * 2)); }
+  view = Math.round(view); const want = view * Math.PI;
+  frame.face = mix(frame.face || 0, want, 1 - Math.exp(-dt * 5));
+  const idle = calm ? 0 : Math.sin(now * .0006) * .22;
+  const yaw = Math.sin(fly * Math.PI) * .9 + turn * Math.PI * 2 + ease(dress * 2 - 1) * (idle * (1 - view) + mx * .45 + spin + frame.face);
+  // the hanger swings when the weight lands on it
+  const swing = calm ? 0 : Math.sin(dress * 22) * .11 * clamp((dress - .25) * 5) * (1 - dress);
+  hanger.rotation.set(0, yaw, swing);
+
+  width = gw; uni.uW.value = gw;
+  const dyaw = Math.max(-.25, Math.min(.25, yaw - lastYaw)); lastYaw = yaw;
+  stirring = Math.min(3, stirring + dt * 60);
+  for (; stirring >= 1; stirring--) simulate(dyaw);
+  clothTex.needsUpdate = true;
+  uni.uDress.value = dress; uni.uMorph.value = morph; uni.uTime.value = now / 1000;
+  const drop = (1 - ease(dress / .45)) * -H * 1.05;                        // comes up from below
+  const top = -(128 - HY) * hs + 8 * g;
+  faces.forEach(f => {
+    f.mesh.visible = dress > .001 && !!pair;
+    f.mesh.position.set(-Math.sin(swing) * top, hookY + Math.cos(swing) * top + drop, 0);
+    f.mesh.scale.setScalar(g); f.mesh.rotation.set(0, yaw, swing);
+  });
+  shadow.visible = dress > .05;
+  shadow.position.set(28, hookY - gh * .55, -320);
+  shadow.scale.set(gw * g * 1.5 * (.45 + .55 * Math.abs(Math.cos(yaw))), gh * 1.45, 1); shadow.material.opacity = ease((dress - .3) / .6);
+
+  if (index !== shown) {
+    shown = index; const pc = PIECES[index];
+    info.querySelector('h2').textContent = pc.name; info.querySelector('p').textContent = pc.text;
+    info.querySelector('small').textContent = `0${index + 1} / 0${N}`;
+    [...giant.children].forEach((s, i) => s.textContent = pc.big[i]);
+    [...dots.children].forEach((b, i) => b.setAttribute('aria-current', i === index));
+  }
+  const on = p > START - .03;
+  info.classList.toggle('on', on); dots.classList.toggle('on', on); flip.classList.toggle('on', on);
+  giant.style.opacity = ease((p - START + .1) / .1) * (1 - .9 * Math.sin(clamp(morph) * Math.PI));
+  hint.style.opacity = 1 - clamp(p / .04);
+  renderer.render(scene, camera);
+}
+requestAnimationFrame(frame);
+}
+</script>
+<a class="dg-back" href="index.html" style="position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:100;padding:3px 14px 4px;border-radius:10px 10px 0 0;background:rgba(0,0,0,.55);color:#fff;font:600 11px/14px system-ui,sans-serif;letter-spacing:.04em;text-decoration:none;white-space:nowrap">&larr; Design Gallery</a>
+</body>
+</html>
