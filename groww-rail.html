@@ -91,9 +91,10 @@ section.more{padding:clamp(70px,9vw,140px) clamp(16px,5vw,72px)}
 <a href="index.html" style="position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:100;padding:3px 14px 4px;border-radius:10px 10px 0 0;background:rgba(0,0,0,.55);color:#fff;font:600 11px/14px system-ui,sans-serif;letter-spacing:.04em;text-decoration:none;white-space:nowrap">&larr; Design Gallery</a>
 <script src="assets/groww/cutouts.js"></script>
 <script src="assets/groww/garment.js"></script>
+<script src="assets/groww/rail-cutouts.js"></script>
 <script>
 const room = document.getElementById('room'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const N = PIECES.length, COUNT = N * 3;            // the rail loops, so each piece appears a few times
+const N = PIECES.length, COUNT = N * 2;            // the rail loops, so each piece appears twice
 const items = [...Array(COUNT)].map((_, i) => {
   const pc = PIECES[i % N], el = document.createElement('div');
   el.className = 'item';
