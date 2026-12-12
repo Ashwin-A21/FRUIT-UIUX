@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GROWW — The Grid</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--y:#ffec10;--ink:#101010;--bg:#e9e8e2;--card:#f7f6f2;--g:12px;--r:26px}
+body{font-family:"Bricolage Grotesque",system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:var(--g);-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,[tabindex]:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(190px,calc((100vh - 4 * var(--g) - 72px) / 2),420px);gap:var(--g)}
+.top{display:flex;justify-content:space-between;align-items:center;height:60px;margin-bottom:var(--g);padding:0 12px 0 24px;border-radius:40px;background:var(--card)}
+.top img{width:70px;display:block}
+.top span{font-weight:600;font-size:14px}
+.top a{background:var(--ink);color:var(--y);text-decoration:none;border-radius:30px;padding:10px 18px;font-weight:700;font-size:13px}
+.t{position:relative;border-radius:var(--r);overflow:hidden;background:var(--card);animation:rise .8s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--n) * 70ms)}
+@keyframes rise{from{opacity:0;transform:translateY(26px) scale(.97)}}
+h1,h2{font-weight:800;letter-spacing:-.035em;line-height:.92}
+.tag{position:absolute;left:18px;top:16px;z-index:2;font-size:12px;font-weight:700;background:var(--card);color:var(--ink);border-radius:20px;padding:6px 12px}
+
+.hero{grid-column:span 8;grid-row:span 2;background:var(--c,var(--y));color:var(--on,var(--ink));transition:background .6s,color .6s;perspective:1100px}
+.hero h1{position:absolute;left:clamp(20px,3vw,44px);top:clamp(20px,3vw,40px);font-size:clamp(44px,6.4vw,112px);z-index:1}
+.hero .stage{position:absolute;inset:8% 3% 14% 28%;display:flex;align-items:center;justify-content:center;transform-style:preserve-3d;transition:transform .25s ease-out;z-index:2;pointer-events:none}
+.hero canvas{max-width:100%;max-height:100%;width:auto;height:100%;object-fit:contain;filter:drop-shadow(0 30px 24px #00000059);animation:drop .7s cubic-bezier(.2,1.3,.4,1)}
+@keyframes drop{from{opacity:0;transform:translateY(-40px) rotate(-5deg)}}
+.chips{position:absolute;left:18px;right:18px;bottom:18px;display:flex;gap:8px;flex-wrap:wrap;z-index:3}
+.chips button{border:1.5px solid currentColor;border-radius:30px;padding:9px 16px;font-weight:700;font-size:13px}
+.chips button[aria-pressed="true"]{background:var(--card);border-color:var(--card);color:var(--ink)}
+.name{position:absolute;left:clamp(20px,3vw,44px);bottom:76px;max-width:24%;font-size:14px;line-height:1.45;z-index:3}
+.name b{display:block;font-size:20px;line-height:1.15;margin-bottom:6px}
+
+.flip{grid-column:span 4;perspective:900px;cursor:pointer;background:var(--ink);color:var(--card)}
+.flip .in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.9,.3,1)}
+.flip:hover .in,.flip.on .in{transform:rotateY(180deg)}
+.flip canvas{position:absolute;inset:0;margin:auto;max-width:74%;max-height:80%;backface-visibility:hidden}
+.flip canvas + canvas{transform:rotateY(180deg)}
+
+.zoom{grid-column:span 4;cursor:crosshair;touch-action:pan-y}
+.zoom canvas{width:100%;height:100%;display:block;object-fit:cover}
+
+.wash{grid-column:span 4;grid-row:span 2}
+.wash img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.wash img.on{opacity:1}
+.dots{position:absolute;left:50%;bottom:16px;translate:-50% 0;display:flex;gap:8px;background:var(--card);padding:8px 10px;border-radius:30px}
+.dots button{width:26px;height:26px;border-radius:50%;background:var(--s)}
+.dots button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}
+
+.run{grid-column:span 8;background:var(--ink);color:var(--y);display:flex;flex-direction:column;justify-content:center;gap:4px}
+.run div{display:flex;white-space:nowrap;width:max-content;animation:run 22s linear infinite;font-weight:800;letter-spacing:-.03em;font-size:clamp(40px,6vw,92px);line-height:1.05}
+.run div + div{animation-direction:reverse;color:transparent;-webkit-text-stroke:1.5px var(--y)}
+.run span{padding-right:.35em}
+@keyframes run{to{transform:translateX(-50%)}}
+
+.street{grid-column:span 8;background:#161a24;touch-action:pan-y;cursor:ew-resize}
+.street canvas{position:absolute;left:0;top:0;height:100%;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.sum{grid-column:span 4;background:var(--y);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,2.4vw,34px)}
+.sum h2{font-size:clamp(34px,4vw,66px)}
+.sum p{font-size:15px;font-weight:600}
+.patch{grid-column:span 4}
+.patch img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.patch:hover img{transform:scale(1.06)}
+.end{grid-column:span 4;background:var(--ink);display:grid;place-items:center;color:var(--card)}
+.end svg,.end img{width:min(300px,60%);filter:invert(1) sepia(1) saturate(30) hue-rotate(5deg)}
+.end p{position:absolute;bottom:18px;font-size:12px;font-weight:600;opacity:.7}
+
+@media (max-width:860px){.grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:230px}
+  .hero{grid-column:span 2;grid-row:span 3}.flip,.zoom,.sum,.patch{grid-column:span 1}.wash,.run,.street,.end{grid-column:span 2}
+  .hero .stage{inset:24% 4% 24% 4%}.name{display:none}.top span{display:none}:root{--g:8px;--r:20px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><img src="assets/groww/logo.svg" alt="GROWW"><span>Collection 01</span><a href="#washes">The tees</a></header>
+<main class="grid">
+  <section class="t hero" id="hero" style="--n:0">
+    <h1>Wear the<br>whole<br>story.</h1>
+    <div class="stage" id="stage"></div>
+    <p class="name" id="name"></p>
+    <div class="chips" id="chips"></div>
+  </section>
+  <section class="t flip" id="flip" tabindex="0" role="button" aria-label="Turn the jacket round" style="--n:1"><span class="tag">Turn it round</span><div class="in" id="flipin"></div></section>
+  <section class="t zoom" id="zoom" style="--n:2"><span class="tag">Up close</span><canvas id="zc" width="900" height="700" aria-label="Close view of the crane print"></canvas></section>
+
+  <section class="t wash" id="washes" style="--n:3"><span class="tag">Black Dog tee</span><div class="dots" id="dots"></div></section>
+  <section class="t run" style="--n:4" aria-label="Cranes and markets"><div id="r1"></div><div id="r2"></div></section>
+  <section class="t street" id="street" style="--n:5"><span class="tag">Walk the market</span><canvas id="sc" aria-label="The market street on the Bazaar Jacket"></canvas></section>
+
+  <section class="t sum" style="--n:6"><h2>Four pieces.<br>Four washes.</h2><p>A small first collection from GROWW.</p></section>
+  <section class="t patch" style="--n:7"><span class="tag">Patchwork sweatshirt</span><img src="assets/groww/patch-sweat.webp" alt="Patchwork sweatshirt on a wooden hanger" loading="lazy"></section>
+  <footer class="t end" style="--n:8"><img src="assets/groww/logo.svg" alt="GROWW"><p>Design concept · No checkout yet</p></footer>
+</main>
+<a href="index.html" style="position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:100;padding:3px 14px 4px;border-radius:10px 10px 0 0;background:rgba(0,0,0,.55);color:#fff;font:600 11px/14px system-ui,sans-serif;letter-spacing:.04em;text-decoration:none;white-space:nowrap">&larr; Design Gallery</a>
+<script src="assets/groww/cutouts.js"></script>
+<script src="assets/groww/garment.js"></script>
+<script>
+const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// the big tile takes the colour of whichever piece is showing
+const hero = $('hero'), stage = $('stage');
+const arts = PIECES.map(p => garment(p.id));
+let at = -1, picked = false;
+function pick(i) {
+  at = i; const p = PIECES[i];
+  hero.style.setProperty('--c', p.color); hero.style.setProperty('--on', '#f7f6f2');
+  const fresh = arts[i]; stage.replaceChildren(fresh);
+  $('name').innerHTML = `<b>${p.name}</b>${p.text}`;
+  [...$('chips').children].forEach((b, j) => b.setAttribute('aria-pressed', j === i));
+}
+PIECES.forEach((p, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = p.short; b.onclick = () => { picked = true; pick(i); }; $('chips').append(b); });
+pick(0);
+if (!calm) setInterval(() => { if (!picked && scrollY < innerHeight) pick((at + 1) % PIECES.length); }, 3800);
+if (!calm) {
+  hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); stage.style.transform = `rotateY(${((e.clientX - r.left) / r.width - .5) * 26}deg) rotateX(${-((e.clientY - r.top) / r.height - .5) * 14}deg)`; });
+  hero.addEventListener('pointerleave', () => stage.style.transform = '');
+}
+
+const flip = $('flip');
+$('flipin').append(garment('bazaar-jacket', 'front'), garment('bazaar-jacket', 'back'));
+flip.onclick = () => flip.classList.toggle('on');
+flip.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip.classList.toggle('on'); } };
+
+// a window onto the print that follows the pointer
+const near = garment('crane-pine'), zc = $('zc').getContext('2d');
+let zx = .5, zy = .45;
+const look = () => { const w = near.width * .42, h = w * 700 / 900; zc.fillStyle = '#135043'; zc.fillRect(0, 0, 900, 700);
+  zc.drawImage(near, near.width * (.12 + zx * .76) - w / 2, near.height * (.2 + zy * .68) - h / 2, w, h, 0, 0, 900, 700); };
+near.ready.then(look);
+$('zoom').addEventListener('pointermove', e => { const r = $('zoom').getBoundingClientRect(); zx = (e.clientX - r.left) / r.width; zy = (e.clientY - r.top) / r.height; look(); });
+
+const washes = [['lilac', '#8f86d6'], ['moss', '#3f6b3a'], ['plum', '#4a2f55'], ['sand', '#cdbb93']];
+let wi = 0, washPicked = false;
+washes.forEach(([n, c], i) => {
+  const img = new Image(); img.src = `assets/groww/tee-${n}.webp`; img.alt = `Washed ${n} tee`; $('washes').prepend(img);
+  const b = document.createElement('button'); b.type = 'button'; b.style.setProperty('--s', c); b.setAttribute('aria-label', n);
+  b.onclick = () => { washPicked = true; wash(i); }; $('dots').append(b);
+});
+const imgs = [...$('washes').querySelectorAll('img')].reverse();
+function wash(i) { wi = i; imgs.forEach((m, j) => m.classList.toggle('on', j === i)); [...$('dots').children].forEach((b, j) => b.setAttribute('aria-pressed', j === i)); }
+wash(0);
+if (!calm) setInterval(() => { if (!washPicked) wash((wi + 1) % 4); }, 2600);
+
+const words = 'CRANES ✳ WAVES ✳ MARKET STREETS ✳ WASHED TEES ✳ ';
+$('r1').innerHTML = $('r2').innerHTML = `<span>${words}</span><span>${words}</span>`;
+
+// the jacket's hem as a long strip you can walk along
+const jacket = garment('bazaar-jacket'), sc = $('sc'), street = $('street');
+let sp = .5;
+const walk = () => { const extra = Math.max(0, sc.offsetWidth - street.clientWidth); sc.style.transform = `translateX(${-extra * sp}px)`; };
+jacket.ready.then(() => {
+  const x = jacket.width * .1, y = jacket.height * .5, w = jacket.width * .8, h = jacket.height * .28;
+  sc.width = w * 1.5; sc.height = h * 1.5; sc.getContext('2d').drawImage(jacket, x, y, w, h, 0, 0, sc.width, sc.height);
+  // on a wide tile the strip still has somewhere to go
+  sc.style.height = Math.max(street.clientHeight, street.clientWidth * 1.15 * sc.height / sc.width) + 'px';
+  sc.style.top = (street.clientHeight - parseFloat(sc.style.height)) / 2 + 'px'; walk();
+});
+street.addEventListener('pointermove', e => { const r = street.getBoundingClientRect(); sp = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); walk(); });
+</script>
+</body>
+</html>
