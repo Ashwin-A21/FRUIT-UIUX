@@ -54,9 +54,10 @@ section.more{padding:clamp(70px,9vw,140px) clamp(16px,5vw,72px)}
 .row img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px 10px 0 0;transition:translate .4s}
 .row figure:hover img{translate:0 -10px}
 .row figcaption{position:absolute;left:10px;top:10px;background:var(--y);color:var(--ink);border-radius:20px;padding:5px 11px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
-.end{background:var(--y);text-align:center;padding:90px 16px 110px}
+.end{background:var(--wall);text-align:center;padding:90px 16px 110px}
 .end img{width:min(420px,70%);display:block;margin:0 auto 34px}
 .end a.tel{display:block;width:max-content;margin:0 auto 22px;background:none;color:var(--ink);font-size:clamp(26px,4vw,40px);letter-spacing:.02em;padding:0;border-radius:0}
+.end a.tel:has(+ a.tel){margin-bottom:8px}
 .end small{display:block;margin-top:30px;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
 @media (max-width:900px){.pair{grid-template-columns:1fr}.row{grid-template-columns:repeat(2,1fr)}}
 </style>
@@ -78,8 +79,7 @@ section.more{padding:clamp(70px,9vw,140px) clamp(16px,5vw,72px)}
   <div class="pair" id="pair"></div>
 </section>
 <section class="more shelf" aria-label="Black Dog tees">
-  <h2>Folded on the shelf</h2>
-  <p>The Black Dog tee in four washes.</p>
+  <h2>The Black Dog tee in four washes</h2>
   <div class="row">
     <figure><img src="assets/groww/tee-lilac.webp" alt="Washed lilac tee" loading="lazy"><figcaption>Lilac</figcaption></figure>
     <figure><img src="assets/groww/tee-moss.webp" alt="Washed moss tee" loading="lazy"><figcaption>Moss</figcaption></figure>
@@ -87,7 +87,7 @@ section.more{padding:clamp(70px,9vw,140px) clamp(16px,5vw,72px)}
     <figure><img src="assets/groww/tee-sand.webp" alt="Washed sand tee" loading="lazy"><figcaption>Sand</figcaption></figure>
   </div>
 </section>
-<footer class="end"><img src="assets/groww/logo.svg" alt="GROWW"><a class="tel" href="tel:+918086777127">+91 8086777127</a><a href="#top">Back to the rail</a><small>Design concept · No checkout yet</small></footer>
+<footer class="end"><img src="assets/groww/logo.svg" alt="GROWW"><a class="tel" href="tel:+918086777127">+91 8086777127</a><a class="tel" href="tel:+919895065977">+91 98950 65977</a><a href="#top">Back to the rail</a><small>Design concept · No checkout yet</small></footer>
 <a href="index.html" style="position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:100;padding:3px 14px 4px;border-radius:10px 10px 0 0;background:rgba(0,0,0,.55);color:#fff;font:600 11px/14px system-ui,sans-serif;letter-spacing:.04em;text-decoration:none;white-space:nowrap">&larr; Design Gallery</a>
 <script src="assets/groww/cutouts.js"></script>
 <script src="assets/groww/garment.js"></script>
