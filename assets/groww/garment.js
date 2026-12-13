@@ -17,7 +17,8 @@ window.garment = function (id, side) {
       x.drawImage(img, 0, 0, c.w, c.h); ok(cv);
     };
     img.fetchPriority = side === 'back' ? 'low' : 'high';   // fronts first, backs are only seen on a turn
-    img.src = c[side || 'front'];
+    const load = () => img.src = c[side || 'front'];
+    if (side === 'back' && window.backsLater) window.backsLater.then(load); else load();
   });
   return cv;
 };

@@ -67,7 +67,7 @@ section.more{padding:clamp(70px,9vw,140px) clamp(16px,5vw,72px)}
 .shelf{background:var(--ink);color:var(--y)}
 .row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px;border-bottom:10px solid var(--y);padding-bottom:0}
 .row figure{position:relative}
-.row img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px 10px 0 0;transition:translate .4s}
+.row img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:10px 10px 0 0;transition:translate .4s}
 .row figure:hover img{translate:0 -10px}
 .row figcaption{position:absolute;left:10px;top:10px;background:var(--y);color:var(--ink);border-radius:20px;padding:5px 11px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
 .end{background:var(--wall);text-align:center;padding:90px 16px 110px}
@@ -182,10 +182,10 @@ button,.btn,.wa,.room{-webkit-tap-highlight-color:transparent;-webkit-user-selec
 <section class="more shelf" aria-label="Black Dog tees">
   <h2>The Black Dog tee in four washes</h2>
   <div class="row">
-    <figure><img src="assets/groww/tee-lilac.webp" alt="Washed lilac tee" loading="lazy"><figcaption>Lilac</figcaption></figure>
-    <figure><img src="assets/groww/tee-moss.webp" alt="Washed moss tee" loading="lazy"><figcaption>Moss</figcaption></figure>
-    <figure><img src="assets/groww/tee-plum.webp" alt="Washed plum tee" loading="lazy"><figcaption>Plum</figcaption></figure>
-    <figure><img src="assets/groww/tee-sand.webp" alt="Washed sand tee" loading="lazy"><figcaption>Sand</figcaption></figure>
+    <figure><img src="assets/groww/rail/tee-lilac.webp" width="480" height="640" fetchpriority="low" alt="Washed lilac tee" loading="lazy"><figcaption>Lilac</figcaption></figure>
+    <figure><img src="assets/groww/rail/tee-moss.webp" width="480" height="640" fetchpriority="low" alt="Washed moss tee" loading="lazy"><figcaption>Moss</figcaption></figure>
+    <figure><img src="assets/groww/rail/tee-plum.webp" width="480" height="640" fetchpriority="low" alt="Washed plum tee" loading="lazy"><figcaption>Plum</figcaption></figure>
+    <figure><img src="assets/groww/rail/tee-sand.webp" width="480" height="640" fetchpriority="low" alt="Washed sand tee" loading="lazy"><figcaption>Sand</figcaption></figure>
   </div>
 </section>
 <section class="end"><div class="brand"><img src="assets/groww/wordmark.svg" alt="GROWW"><b>APPAREL</b><span>MENS FASHION HUB</span></div><a href="#top">Back to the rail</a></section>
@@ -219,6 +219,8 @@ function shade(id) {
   Object.assign(cv.style, { left: -pad / 1.5 + '%', top: -pad / (c.h * k) * 100 + '%', width: cv.width / 1.5 + '%', height: cv.height / (c.h * k) * 100 + '%' });
   return cv;
 }
+// the backs are only seen on a turn, so they wait until the fronts are in
+window.backsLater = new Promise(go => window.loadBacks = go);
 const items = [...Array(COUNT)].map((_, i) => {
   const pc = PIECES[i % N], el = document.createElement('div');
   el.className = 'item';
@@ -287,7 +289,11 @@ function idle(now) {
 }
 // opening: once every garment is drawn, the hangers run in along the rod from the right
 let opening = calm ? Infinity : -1;                  // ms into the opening, -1 while loading
-if (!calm) Promise.race([Promise.all(items.map(it => it.faces[0].lastChild.ready)), new Promise(ok => setTimeout(ok, 8000))]).then(() => opening = 0);
+const wait = ms => new Promise(ok => setTimeout(ok, ms)), fronts = list => Promise.all(list.map(it => it.faces[0].lastChild.ready));
+// only the shirts that will be on screen hold up the opening
+const onScreen = items.filter((it, i) => Math.abs(((i + COUNT / 2) % COUNT) - COUNT / 2) <= innerWidth * .5 / gap + 2);
+if (!calm) Promise.race([fronts(onScreen), wait(8000)]).then(() => opening = 0);
+Promise.race([fronts(items), wait(12000)]).then(() => loadBacks());
 let then = performance.now();
 function frame(now) {
   requestAnimationFrame(frame);
