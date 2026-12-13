@@ -121,7 +121,7 @@ section.more{padding:clamp(70px,9vw,140px) clamp(16px,5vw,72px)}
 <header class="top"><div class="brand"><img src="assets/groww/wordmark.svg" alt="GROWW"><b>APPAREL</b><span>UPPALA</span></div></header>
 <div class="info">
   <div><h1 id="name"></h1><p id="text"></p></div>
-  <div class="acts"><button type="button" id="prev">&larr; Prev</button><button type="button" id="flip">Turn it round</button><button type="button" id="next">Next &rarr;</button></div>
+  <div class="acts"><button type="button" id="prev">&larr; Prev</button><button type="button" id="flip">Turn around</button><button type="button" id="next">Next &rarr;</button></div>
 </div>
 </section>
 <section class="more" aria-label="Front and back">
@@ -225,11 +225,16 @@ function idle(now) {
   if (calm || drag || now - used < 2500 || now - turned < 3200) return;
   turned = now; target = Math.round(target) + 1;
 }
+// opening: once every garment is drawn, the hangers run in along the rod from the right
+let opening = calm ? Infinity : -1;                  // ms into the opening, -1 while loading
+if (!calm) Promise.race([Promise.all(items.flatMap(it => Array.from(it.faces, f => f.firstChild.ready))), new Promise(ok => setTimeout(ok, 8000))]).then(() => opening = 0);
 let then = performance.now();
 function frame(now) {
   requestAnimationFrame(frame);
-  const k = Math.min(2, (now - then) / 16.7); then = now;
+  const dt = Math.min(50, now - then), k = Math.min(2, dt / 16.7); then = now;
   if (scrollY > innerHeight) return;
+  const first = innerWidth * .5 / gap + 1;           // hangers from the left edge to the middle
+  if (opening >= 0 && opening < first * 160 + 1200) { opening += dt; used = now; }
   idle(now);
   const before = pos;
   pos += (target - pos) * Math.min(1, .12 * k);
@@ -237,13 +242,18 @@ function frame(now) {
   items.forEach((it, i) => {
     const d = mod(i - pos + COUNT / 2, COUNT) - COUNT / 2;      // distance from the middle, in hangers
     const near = Math.max(0, 1 - Math.abs(d));                   // 1 = front and centre
-    // a damped pendulum: the rail's push swings it, gravity brings it back
-    it.va += (calm ? 0 : acc * .55 + v * .012) * k - it.a * .022 * k; it.va *= Math.pow(.955, k); it.a += it.va * k;
+    let x = d * gap + Math.sign(d) * Math.min(1, Math.abs(d)) * gh * .3, run = 0;
+    if (x > -innerWidth * .8 && opening < first * 160 + 1200) {      // still on its way in, leftmost first
+      const p = Math.max(0, Math.min(1, (opening - Math.max(0, Math.min(first * 2, d + first)) * 80) / 1200));
+      run = (opening < 0 ? 1 : (1 - p) ** 3) * (innerWidth * 1.4 + gh - Math.min(0, x));
+    }
+    const slide = it.run === undefined ? 0 : (it.run - run) / gap; it.run = run; x += run;
+    // a damped pendulum: the clothes trail behind the hook, gravity brings them back
+    it.va -= (calm ? 0 : acc * .55 + (v + slide * .3) * .012) * k + it.a * .022 * k; it.va *= Math.pow(.955, k); it.a += it.va * k;
     it.a = Math.max(-.32, Math.min(.32, it.a));
     it.spin += ((it.flipped ? 180 : 0) - it.spin) * Math.min(1, .12 * k);
     if (near === 0) it.flipped = false;
     const side = d > 0 ? -1 : 1, e = near * near * (3 - 2 * near);
-    const x = d * gap + Math.sign(d) * Math.min(1, Math.abs(d)) * gh * .3;
     const z = e * 120 - Math.min(5, Math.abs(d)) * 55;
     it.bar.setAttribute('height', rail.offsetHeight / (it.unit * 1600 / (1600 - z)));   // the rod, in hanger units
     // depth pulls things towards the middle of the screen; undo that so the hook stays on the rod
