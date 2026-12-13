@@ -14,9 +14,8 @@ body{overflow-x:clip}
 .hero{position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;background:radial-gradient(ellipse 60% 55% at 50% 42%,#f4f1e8,var(--wall) 75%)}
 body{font-family:Archivo,system-ui,sans-serif;color:var(--ink);background:var(--wall);-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-.top{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:22px 28px;z-index:5}
-.top img{width:110px;display:block}
-.top p{font-weight:800;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.top{position:absolute;inset:0 0 auto;display:flex;justify-content:center;padding:20px 16px 0;z-index:5;pointer-events:none}
+.top .brand{--w:min(340px,58vw,32svh)}
 .floor{position:absolute;inset:auto 0 0;height:28%;background:var(--y);box-shadow:inset 0 16px 24px -16px #0004}
 .rail{position:absolute;left:0;right:0;top:25%;height:6px;background:var(--ink);border-radius:9px;box-shadow:0 14px 18px -8px #0005}
 .room{position:absolute;inset:0;touch-action:pan-y;cursor:grab;perspective:1600px;user-select:none}
@@ -34,7 +33,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .acts{display:flex;gap:8px;pointer-events:auto;flex-wrap:wrap;justify-content:flex-end}
 .acts button{background:var(--ink);color:var(--y);border-radius:30px;padding:12px 18px;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .acts button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-@media (max-width:700px){.top{padding:16px}.top img{width:80px}.top p{font-size:10px}.info{left:16px;right:16px;bottom:30px;flex-direction:column;align-items:flex-start}}
+@media (max-width:700px){.top{padding-top:14px}.info{left:16px;right:16px;bottom:30px;flex-direction:column;align-items:flex-start}}
 section.more{padding:clamp(70px,9vw,140px) clamp(16px,5vw,72px)}
 .more h2{font-size:clamp(40px,6.5vw,96px);font-stretch:72%;font-weight:900;text-transform:uppercase;line-height:.95}
 .more > p{margin-top:14px;font-size:15px;max-width:44ch}
@@ -55,19 +54,31 @@ section.more{padding:clamp(70px,9vw,140px) clamp(16px,5vw,72px)}
 .row figure:hover img{translate:0 -10px}
 .row figcaption{position:absolute;left:10px;top:10px;background:var(--y);color:var(--ink);border-radius:20px;padding:5px 11px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
 .end{background:var(--wall);text-align:center;padding:90px 16px 110px}
-.end img{width:min(420px,70%);display:block;margin:0 auto 34px}
-.end a.tel{display:block;width:max-content;margin:0 auto 22px;background:none;color:var(--ink);font-size:clamp(26px,4vw,40px);letter-spacing:.02em;padding:0;border-radius:0}
-.end a.tel:has(+ a.tel){margin-bottom:8px}
-.end small{display:block;margin-top:30px;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.brand{--w:min(440px,78vw);text-align:center}
+.end .brand{margin:0 auto 40px}
+.brand img{width:var(--w);display:block;margin:0 auto}
+.brand b{display:block;font-size:calc(var(--w) * .092);font-weight:800;letter-spacing:.16em;text-indent:.16em;line-height:1;margin-top:calc(var(--w) * .045)}
+.brand span{display:inline-block;margin-top:calc(var(--w) * .04);background:var(--ink);color:#fff;font-size:max(12px,calc(var(--w) * .043));font-weight:800;letter-spacing:.06em;padding:.55em 1.2em}
 @media (max-width:900px){.pair{grid-template-columns:1fr}.row{grid-template-columns:repeat(2,1fr)}}
+/* the last screen waits underneath; the page lifts off it */
+.page{position:relative;z-index:2;background:var(--wall);box-shadow:0 24px 40px -10px #0005}
+.last{position:sticky;bottom:0;z-index:1;background:#fff;color:#000;text-align:center;padding:56px 16px 72px}
+.last a{color:inherit;text-decoration:none}
+.last img{display:block;width:min(230px,60vw,30svh);height:auto;margin:0 auto}
+.last .handle{display:block;width:max-content;margin:14px auto 0;font-size:clamp(20px,3vw,28px);font-stretch:70%;font-weight:700}
+.last address{font-style:normal;font-weight:800;text-transform:uppercase;font-size:clamp(16px,2.6vw,28px);margin-top:28px}
+.last .nums{font-weight:900;font-size:clamp(20px,4vw,40px);margin-top:10px}
+.last .nums a{white-space:nowrap}
+@media (max-height:520px){.last{position:relative}}
 </style>
 </head>
 <body>
+<div class="page">
 <section class="hero" id="top">
 <div class="floor"></div>
 <div class="rail"></div>
 <main class="room" id="room" aria-label="A clothing rail. Drag to slide the hangers."></main>
-<header class="top"><img src="assets/groww/logo.svg" alt="GROWW"><p>Drag the rail · tap to flip</p></header>
+<header class="top"><div class="brand"><img src="assets/groww/wordmark.svg" alt="GROWW"><b>APPAREL</b><span>UPPALA</span></div></header>
 <div class="info">
   <div><h1 id="name"></h1><p id="text"></p></div>
   <div class="acts"><button type="button" id="prev">&larr; Prev</button><button type="button" id="flip">Turn it round</button><button type="button" id="next">Next &rarr;</button></div>
@@ -87,7 +98,16 @@ section.more{padding:clamp(70px,9vw,140px) clamp(16px,5vw,72px)}
     <figure><img src="assets/groww/tee-sand.webp" alt="Washed sand tee" loading="lazy"><figcaption>Sand</figcaption></figure>
   </div>
 </section>
-<footer class="end"><img src="assets/groww/logo.svg" alt="GROWW"><a class="tel" href="tel:+918086777127">+91 8086777127</a><a class="tel" href="tel:+919895065977">+91 98950 65977</a><a href="#top">Back to the rail</a><small>Design concept · No checkout yet</small></footer>
+<section class="end"><div class="brand"><img src="assets/groww/wordmark.svg" alt="GROWW"><b>APPAREL</b><span>MENS FASHION HUB</span></div><a href="#top">Back to the rail</a></section>
+</div>
+<footer class="last">
+  <a href="https://www.instagram.com/groww_apparel" target="_blank" rel="noopener">
+    <img src="assets/groww/instagram-qr.png" alt="Scan to open @groww_apparel on Instagram" width="476" height="476">
+    <span class="handle">@GROWW_APPAREL</span>
+  </a>
+  <address>City Centre Building. Uppala</address>
+  <p class="nums"><a href="tel:+918086777127">8086777127</a>, <a href="tel:+919895065977">98950 65977</a></p>
+</footer>
 <a href="index.html" style="position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:100;padding:3px 14px 4px;border-radius:10px 10px 0 0;background:rgba(0,0,0,.55);color:#fff;font:600 11px/14px system-ui,sans-serif;letter-spacing:.04em;text-decoration:none;white-space:nowrap">&larr; Design Gallery</a>
 <script src="assets/groww/cutouts.js"></script>
 <script src="assets/groww/garment.js"></script>
