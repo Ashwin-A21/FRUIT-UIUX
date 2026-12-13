@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GROWW — The Rail</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--y:#ffec10;--ink:#0b0b09;--wall:#e7e3d8}
 html{scroll-behavior:smooth}
 body{overflow-x:clip}
 .hero{position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;background:radial-gradient(ellipse 60% 55% at 50% 42%,#f4f1e8,var(--wall) 75%)}
-body{font-family:Archivo,system-ui,sans-serif;color:var(--ink);background:var(--wall);-webkit-font-smoothing:antialiased}
+body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:var(--wall);-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .top{position:absolute;inset:0 0 auto;display:flex;justify-content:center;padding:20px 16px 0;z-index:5;pointer-events:none}
 .top .brand{--w:min(340px,58vw,32svh)}
@@ -31,8 +31,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .info h1{font-size:clamp(30px,5.4vw,76px);font-stretch:72%;font-weight:900;text-transform:uppercase;line-height:.95}
 .info p{font-size:14px;margin-top:10px;max-width:40ch}
 .acts{display:flex;gap:8px;pointer-events:auto;flex-wrap:wrap;justify-content:flex-end}
-.acts button{background:var(--ink);color:var(--y);border-radius:30px;padding:12px 18px;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-.acts button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 @media (max-width:700px){.top{padding-top:14px}.info{left:16px;right:16px;bottom:30px;flex-direction:column;align-items:flex-start}}
 section.more{padding:clamp(70px,9vw,140px) clamp(16px,5vw,72px)}
 .more h2{font-size:clamp(40px,6.5vw,96px);font-stretch:72%;font-weight:900;text-transform:uppercase;line-height:.95}
@@ -46,7 +44,7 @@ section.more{padding:clamp(70px,9vw,140px) clamp(16px,5vw,72px)}
 .card figcaption{font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;margin-top:14px}
 .card footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px}
 .card h3{font-size:24px;font-stretch:72%;font-weight:900;text-transform:uppercase}
-.card button,.end a{background:var(--ink);color:var(--y);border-radius:30px;padding:11px 17px;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.card button,.end a{text-decoration:none;white-space:nowrap}
 .shelf{background:var(--ink);color:var(--y)}
 .row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px;border-bottom:10px solid var(--y);padding-bottom:0}
 .row figure{position:relative}
@@ -70,6 +68,48 @@ section.more{padding:clamp(70px,9vw,140px) clamp(16px,5vw,72px)}
 .last .nums{font-weight:900;font-size:clamp(20px,4vw,40px);margin-top:10px}
 .last .nums a{white-space:nowrap}
 @media (max-height:520px){.last{position:relative}}
+/* ---- type ---- */
+:root{--head:"Big Shoulders Display",Impact,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
+::selection{background:var(--ink);color:var(--y)}
+.info h1,.more h2,.card h3,.brand b,.last .handle,.last address,.last .nums{font-family:var(--head);font-stretch:normal;text-wrap:balance}
+.info h1{font-size:clamp(40px,7vw,104px);line-height:.88;letter-spacing:.005em}
+.info p{font-size:15px;font-weight:500;line-height:1.55;max-width:42ch;margin-top:12px}
+.more h2{font-size:clamp(52px,8.4vw,132px);line-height:.88}
+.more > p{font-weight:500;font-size:16px;line-height:1.6}
+.card h3{font-size:34px;line-height:1;letter-spacing:.01em}
+.card figcaption,.row figcaption{letter-spacing:.2em}
+.brand b{font-weight:800;font-size:calc(var(--w) * .105);letter-spacing:.34em;text-indent:.34em}
+.brand span{letter-spacing:.14em}
+.last .handle{font-size:clamp(28px,3.6vw,40px);font-weight:800;letter-spacing:.02em}
+.last address{font-size:clamp(22px,3.4vw,38px);font-weight:700;letter-spacing:.04em;line-height:1.1}
+.last .nums{font-size:clamp(30px,5.4vw,60px);font-weight:900;letter-spacing:.015em;line-height:1.15;font-variant-numeric:tabular-nums}
+.last .nums a,.last .handle{background:linear-gradient(currentColor,currentColor) 0 100%/0 3px no-repeat;transition:background-size .45s var(--ease)}
+.last .nums a:hover,.last .nums a:focus-visible,.last a:hover .handle{background-size:100% 3px}
+.last img{transition:scale .5s var(--ease),rotate .5s var(--ease)}
+.last a:hover img{scale:1.05;rotate:-2deg}
+.count{display:flex;align-items:center;gap:10px;font:800 16px/1 var(--head);letter-spacing:.14em;margin-bottom:12px}
+.count i{width:110px;height:3px;background:#0b0b0926;border-radius:3px;overflow:hidden}
+.count s{display:block;height:100%;background:var(--ink);transition:width .5s var(--ease)}
+/* ---- buttons ---- */
+.btn{--mx:50%;--my:50%;position:relative;isolation:isolate;overflow:hidden;display:inline-block;border:2px solid var(--ink);border-radius:40px;background:var(--ink);color:var(--y);padding:13px 22px;font:800 12px/1 Manrope,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 16px -8px #0009;translate:0 0;transition:color .35s,translate .25s var(--ease),scale .15s,box-shadow .35s}
+.btn::before{content:"";position:absolute;left:var(--mx);top:var(--my);width:20px;height:20px;margin:-10px;border-radius:50%;background:#fff;z-index:-1;scale:0;transition:scale .55s var(--ease)}
+.btn .lab{display:block;height:1.3em;line-height:1.3;overflow:hidden}
+.btn .lab i{display:block;font-style:normal;text-shadow:0 1.8em currentColor;transition:transform .4s var(--ease)}
+.btn:hover,.btn:focus-visible{color:var(--ink);box-shadow:0 14px 26px -10px #000a}
+.btn:hover::before,.btn:focus-visible::before{scale:22}
+.btn:hover .lab i,.btn:focus-visible .lab i{transform:translateY(-1.8em)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.btn:active{scale:.94}
+/* ---- entrances ---- */
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+.top .brand > *{animation:rise .8s var(--ease) backwards}
+.top .brand b{animation-delay:.12s}
+.top .brand span{animation-delay:.24s}
+.reveal{opacity:0;transform:translateY(46px);transition:opacity .7s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.card button{flex:none}
+@media (max-width:700px){.floor{height:270px}.info{bottom:26px}.acts{display:grid;grid-template-columns:1fr 1.5fr 1fr;width:100%}.acts .btn{padding:13px 6px;letter-spacing:.1em;text-align:center}.info{gap:14px}}
+@media (prefers-reduced-motion:reduce){.btn,.btn::before,.btn .lab i,.top .brand > *{transition:none;animation:none}}
 </style>
 </head>
 <body>
@@ -80,7 +120,7 @@ section.more{padding:clamp(70px,9vw,140px) clamp(16px,5vw,72px)}
 <main class="room" id="room" aria-label="A clothing rail. Drag to slide the hangers."></main>
 <header class="top"><div class="brand"><img src="assets/groww/wordmark.svg" alt="GROWW"><b>APPAREL</b><span>UPPALA</span></div></header>
 <div class="info">
-  <div><h1 id="name"></h1><p id="text"></p></div>
+  <div><div class="count" aria-hidden="true"><b id="no">01</b><i><s id="bar"></s></i><b id="all"></b></div><h1 id="name"></h1><p id="text"></p></div>
   <div class="acts"><button type="button" id="prev">&larr; Prev</button><button type="button" id="flip">Turn it round</button><button type="button" id="next">Next &rarr;</button></div>
 </div>
 </section>
@@ -164,6 +204,14 @@ document.getElementById('next').onclick = () => target = Math.round(target) + 1;
 document.getElementById('flip').onclick = flip;
 addEventListener('keydown', e => { if (e.key === 'ArrowLeft') target = Math.round(target) - 1; if (e.key === 'ArrowRight') target = Math.round(target) + 1; });
 
+const two = n => String(n).padStart(2, '0');
+function showPiece(i) {
+  const title = document.getElementById('name'), text = document.getElementById('text');
+  title.textContent = PIECES[i].name; text.textContent = PIECES[i].text;
+  document.getElementById('no').textContent = two(i + 1); document.getElementById('all').textContent = two(N);
+  document.getElementById('bar').style.width = (i + 1) / N * 100 + '%';
+  if (!calm) [title, text].forEach((el, n) => el.animate([{ opacity: 0, transform: 'translateY(60%)', clipPath: 'inset(0 0 100% 0)' }, { opacity: 1, transform: 'none', clipPath: 'inset(-10% 0 -10% 0)' }], { duration: 450, delay: n * 70, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }));
+}
 let then = performance.now();
 function frame(now) {
   requestAnimationFrame(frame);
@@ -190,7 +238,7 @@ function frame(now) {
     it.faces.forEach(f => f.style.filter = `brightness(${.72 + .28 * e}) drop-shadow(0 26px 18px #00000040)`);
   });
   const idx = mod(Math.round(pos), N);
-  if (idx !== shown) { shown = idx; document.getElementById('name').textContent = PIECES[idx].name; document.getElementById('text').textContent = PIECES[idx].text; }
+  if (idx !== shown) { shown = idx; showPiece(idx); }
 }
 requestAnimationFrame(frame);
 
@@ -204,6 +252,24 @@ PIECES.forEach((p, i) => {
   };
   document.getElementById('pair').append(card);
 });
+
+// buttons: rolling label, white fill from where the pointer is, a slight pull towards it
+document.querySelectorAll('.acts button, .card button, .end a').forEach(b => {
+  b.classList.add('btn');
+  b.innerHTML = `<span class="lab"><i>${b.innerHTML}</i></span>`;
+  b.addEventListener('pointermove', e => {
+    if (calm || e.pointerType !== 'mouse') return;
+    const r = b.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    b.style.setProperty('--mx', x + 'px'); b.style.setProperty('--my', y + 'px');
+    b.style.translate = `${(x / r.width - .5) * 8}px ${(y / r.height - .5) * 8}px`;
+  });
+  b.addEventListener('pointerleave', () => b.style.translate = '');
+});
+// headings, cards and tees come up as they scroll into view
+if (!calm && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(list => list.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.more h2, .more > p, .card, .row figure, .end .brand').forEach(el => { el.classList.add('reveal'); io.observe(el); });
+}
 </script>
 </body>
 </html>
