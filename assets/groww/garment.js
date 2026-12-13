@@ -11,11 +11,13 @@ window.garment = function (id, side) {
   cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', (PIECES.find(p => p.id === id) || {}).name + ', ' + (side || 'front'));
   cv.ready = new Promise(ok => {
     const img = new Image();
-    img.onload = () => {
+    const draw = () => {
       const x = cv.getContext('2d');
       x.beginPath(); c.poly.forEach(p => x.lineTo(p[0], p[1])); x.closePath(); x.clip();
       x.drawImage(img, 0, 0, c.w, c.h); ok(cv);
     };
+    // unpack the picture off the main thread first, so drawing it doesn't stall a moving rail
+    img.onload = () => (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(draw);
     img.fetchPriority = side === 'back' ? 'low' : 'high';   // fronts first, backs are only seen on a turn
     const load = () => img.src = c[side || 'front'];
     if (side === 'back' && window.backsLater) window.backsLater.then(load); else load();
