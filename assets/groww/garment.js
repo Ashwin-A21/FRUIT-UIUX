@@ -8,6 +8,7 @@ window.PIECES = [
 window.garment = function (id, side) {
   const c = CUTOUTS[id], cv = document.createElement('canvas');
   cv.width = c.w; cv.height = c.h;
+  cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', (PIECES.find(p => p.id === id) || {}).name + ', ' + (side || 'front'));
   cv.ready = new Promise(ok => {
     const img = new Image();
     img.onload = () => {
@@ -15,6 +16,7 @@ window.garment = function (id, side) {
       x.beginPath(); c.poly.forEach(p => x.lineTo(p[0], p[1])); x.closePath(); x.clip();
       x.drawImage(img, 0, 0, c.w, c.h); ok(cv);
     };
+    img.fetchPriority = side === 'back' ? 'low' : 'high';   // fronts first, backs are only seen on a turn
     img.src = c[side || 'front'];
   });
   return cv;
