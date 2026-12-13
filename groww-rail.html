@@ -141,6 +141,8 @@ section.more{padding:clamp(70px,9vw,140px) clamp(16px,5vw,72px)}
 @keyframes sway{25%{rotate:14deg}55%{rotate:-9deg}80%{rotate:4deg}}
 @media (max-width:700px){.wa{width:48px;height:48px;right:14px}.wa svg{width:26px;height:26px}.wa span{display:none}}
 @media (prefers-reduced-motion:reduce){.wa,.wa span{transition:none}.wa:hover svg{animation:none}}
+/* holding a button must not select its label or paint a box behind it */
+button,.btn,.wa,.room{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 </style>
 </head>
 <body>
@@ -378,6 +380,8 @@ function letGo(e) {
 }
 wa.addEventListener('pointerup', letGo); wa.addEventListener('pointercancel', letGo);
 wa.addEventListener('click', e => { if (dragged) e.preventDefault(); });
+// nor open the browser's own press-and-hold menu
+document.querySelectorAll('button, .btn, .wa, .room').forEach(el => el.addEventListener('contextmenu', e => e.preventDefault()));
 </script>
 </body>
 </html>
