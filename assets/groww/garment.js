@@ -1,3 +1,4 @@
+/*! Copyright (c) 2026 GROWW Apparel. All rights reserved. This code and design may not be copied, modified or reused without written permission. */
 /* Shared by the GROWW variations: cut a garment photo to its outline. Needs cutouts.js first. */
 window.PIECES = [
   { id: 'crane-red', name: 'Red Crane Shirt', short: 'Red Crane', color: '#a3151c', text: 'Camp collar, short sleeve. Plum blossom and cranes over red and black.' },
