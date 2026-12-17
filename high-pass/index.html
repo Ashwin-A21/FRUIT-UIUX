@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>High Pass · Motorcycle expeditions in Ladakh</title>
+<meta name="description" content="Guided motorcycle expeditions across Ladakh: Khardung La, Pangong, Nubra, Zanskar.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Fraunces:opsz,wght,SOFT@9..144,400,100&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="is-loading">
+
+<svg class="defs" aria-hidden="true">
+  <defs>
+    <mask id="ridge-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="375" height="208">
+      <rect width="375" height="208" fill="#fff"/>
+      <path d="M-10 168 92 52 140 112 232 18 385 176" fill="none" stroke="#000" stroke-width="7" stroke-linejoin="miter"/>
+    </mask>
+    <symbol id="logo" viewBox="0 0 375 208">
+      <g fill="currentColor" fill-rule="evenodd" mask="url(#ridge-cut)">
+        <g transform="scale(1.183 1)">
+          <path d="M0 0h32v36h26V0h32v100H58V64H32v36H0z"/>
+          <path d="M95 0h32v100H95z"/>
+          <path transform="translate(132)" d="M90 0H28L0 28V72L28 100H90V42H46V66H58V72H38L32 66V34L38 28H90Z"/>
+          <path transform="translate(227)" d="M0 0h32v36h26V0h32v100H58V64H32v36H0z"/>
+        </g>
+        <g transform="translate(0 108)">
+          <path d="M0 0H66L90 24V48L66 72H32V100H0ZM32 28V46H54L58 42V32L54 28Z"/>
+          <path transform="translate(95)" d="M28 0H62L90 28V100H58V76H32V100H0V28ZM38 28L32 34V52H58V34L52 28Z"/>
+          <path transform="translate(190)" d="M90 0H26L0 26V40L24 63H58V73H0V100H64L90 74V60L66 37H32V27H90Z"/>
+          <path transform="translate(285)" d="M90 0H26L0 26V40L24 63H58V73H0V100H64L90 74V60L66 37H32V27H90Z"/>
+        </g>
+      </g>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 100 92">
+      <path fill="currentColor" d="M1 40 63 37 34 8 48 1 99 42 99 51 45 91 32 81 64 54 2 56Z"/>
+    </symbol>
+    <symbol id="peak" viewBox="0 0 200 120">
+      <path fill="currentColor" d="M0 116 66 14 93 52 128 2 200 118 168 117 127 50 100 88 66 43 20 117Z"/>
+      <path fill="currentColor" d="M86 118 109 85 132 117Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="loader" id="loader">
+  <div class="loader__fill"><svg class="topo" data-topo></svg></div>
+  <span class="loader__label">Loading</span>
+  <svg class="loader__logo"><use href="#logo"/></svg>
+  <span class="loader__pct">0%</span>
+</div>
+
+<aside class="rail" id="rail">
+  <div class="rail__fill"></div>
+  <a class="rail__logo" href="#hero" aria-label="Back to top"><svg><use href="#logo"/></svg></a>
+  <button class="rail__menu" id="menuBtn" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+  <span class="rail__hint">Scroll for more</span>
+</aside>
+
+<div class="edge edge--top"><span data-clock></span><span data-zone></span></div>
+<div class="edge edge--bottom" data-motto></div>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu__panel menu__panel--links">
+    <svg class="topo" data-topo></svg>
+    <nav id="menuLinks"></nav>
+    <div class="menu__social" id="menuSocial"></div>
+  </div>
+  <div class="menu__panel menu__panel--media"><img id="menuImg" alt="" loading="lazy"></div>
+</div>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="hero__stick">
+      <div class="hero__media" id="heroMedia"></div>
+      <div class="hero__layer hero__layer--light"></div>
+      <div class="hero__layer hero__layer--dark"></div>
+      <div class="hero__layer hero__layer--bright"><svg class="topo" data-topo></svg></div>
+    </div>
+  </section>
+
+  <section class="intro" id="intro">
+    <div class="intro__stick">
+      <div class="intro__head">
+        <h2 class="display" data-lines="intro.title"></h2>
+        <div class="intro__texts">
+          <p class="serif" data-text="intro.lead"></p>
+          <p class="body" data-text="intro.body"></p>
+          <a class="btn btn--bright" data-btn="intro.button"></a>
+        </div>
+      </div>
+      <div class="marquee"><div class="marquee__track" id="partners"></div></div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="about__stick">
+      <div class="about__bg"><img id="aboutImg" alt=""></div>
+      <div class="about__grid">
+        <div class="about__left"><h2 class="display about__title" data-lines="about.title"></h2></div>
+        <i class="rule rule--v"></i>
+        <div class="about__right">
+          <p class="serif about__lead" data-text="about.lead"></p>
+          <i class="rule rule--h"></i>
+          <div class="about__lower">
+            <svg class="about__mark"><use href="#peak"/></svg>
+            <div class="about__copy">
+              <a class="btn btn--cream" data-btn="about.button"></a>
+              <p class="body" data-text="about.body"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="routes" id="routes">
+    <div class="routes__stick">
+      <div class="routes__box">
+        <h2 class="display routes__title" data-lines="routes.title"></h2>
+        <a class="btn btn--black" data-btn="routes.button"></a>
+        <div class="routes__list" id="routeList"></div>
+        <div class="routes__preview" id="routePreview"></div>
+      </div>
+      <div class="routes__cards" id="routeCards"></div>
+      <div class="routes__count" id="routeCount"></div>
+    </div>
+  </section>
+
+  <section class="stories" id="stories">
+    <div class="stories__stick">
+      <div class="stories__head">
+        <h2 class="display" data-lines="stories.title"></h2>
+        <svg class="stories__mark"><use href="#peak"/></svg>
+      </div>
+      <div class="stories__bottom">
+        <div class="stories__left">
+          <div>
+            <h3 class="serif" data-text="stories.lead"></h3>
+            <p class="body" data-text="stories.sub"></p>
+          </div>
+          <a class="btn btn--teal" data-btn="stories.button"></a>
+        </div>
+        <div class="stories__right"><div class="stories__track" id="storyTrack"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="contact__stick" id="bands"></div>
+  </section>
+</main>
+
+<footer class="footer" id="footer">
+  <svg class="topo" data-topo></svg>
+  <svg class="footer__logo"><use href="#logo"/></svg>
+  <div class="footer__info">
+    <div class="footer__block footer__block--wide"><small>Base camp</small><p data-text="footer.address"></p></div>
+    <div class="footer__block"><small>Explore</small><div id="footerLinks"></div></div>
+    <div class="footer__block"><small>Follow us</small><div id="footerSocial"></div></div>
+  </div>
+  <div class="footer__mail"><small>Say hello</small><a id="footerMail"></a></div>
+  <div class="footer__legal"><span data-text="footer.copyright"></span><a href="#">Privacy</a></div>
+</footer>
+
+<script src="config.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="main.js"></script>
+<a class="dg-back" href="../index.html" style="position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:58;padding:3px 14px 4px;border-radius:10px 10px 0 0;background:rgba(0,0,0,.55);color:#fff;font:600 11px/14px system-ui,sans-serif;letter-spacing:.04em;text-decoration:none;white-space:nowrap">&larr; Design Gallery</a>
+</body>
+</html>
